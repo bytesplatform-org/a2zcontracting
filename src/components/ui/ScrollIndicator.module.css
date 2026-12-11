@@ -1,0 +1,59 @@
+/* A short pill track at the right edge, vertically centred. Always on screen;
+   drag the pill (or press the track) to scroll the page. */
+.indicator {
+  --track: 11rem;
+  --thumb: 2.1rem;
+  position: fixed;
+  z-index: 90;
+  top: 50%;
+  right: clamp(0.5rem, 1vw, 0.9rem);
+  width: 5px;
+  height: var(--track);
+  border-radius: 999px;
+  /* Colours follow data-tone, set from the background behind the track. */
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform: translateY(-50%);
+  transition: opacity 300ms ease, width 200ms ease;
+}
+
+/* The track is thin; give the pointer a wider, invisible strip to catch. */
+.indicator::before {
+  content: '';
+  position: absolute;
+  inset: -0.5rem -0.9rem;
+}
+
+.indicator:hover, .indicator[data-dragging="true"] { width: 8px; }
+.indicator[data-dragging="true"] { cursor: grabbing; }
+
+/* Hidden while something has frozen the page, like the showreel player. */
+:global(html[data-scroll-locked]) .indicator { opacity: 0; pointer-events: none; transition-duration: 200ms; }
+
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--thumb);
+  border-radius: inherit;
+  background: var(--color-ink);
+  transition: background-color 300ms ease;
+  will-change: transform;
+}
+
+/* Over coal (the page, footer and panels): bone on a faint bone track.
+   Over bone sheets (data-tone="light") it inverts to ink. */
+.indicator[data-tone="dark"] { background: color-mix(in srgb, var(--color-bone) 20%, transparent); }
+.indicator[data-tone="dark"] .thumb { background: var(--color-bone); }
+
+@media (max-width: 639px) {
+  .indicator { --track: 8rem; --thumb: 1.6rem; width: 4px; right: 0.35rem; }
+  .indicator[data-dragging="true"] { width: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator { transition: none; }
+}

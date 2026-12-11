@@ -1,0 +1,59 @@
+.stage {
+  position: absolute;
+  z-index: 5;
+  top: clamp(5.25rem, 11svh, 7.5rem);
+  left: 50%;
+  width: min(92vw, 26rem, 50svh);
+  aspect-ratio: 494 / 545;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* The outline is an inline clip path (MobileHeroProject) so it can flow; the
+   float, sway and entrance are driven per frame there too. */
+.blob {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 50% 55%;
+  will-change: transform, filter, opacity;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: scale(1.08);
+  animation: mobile-hero-image-drift 4s ease-in-out infinite alternate;
+}
+
+@keyframes mobile-hero-image-drift {
+  from { transform: scale(1.08) translate3d(-0.8%, 0.6%, 0); }
+  to { transform: scale(1.12) translate3d(0.8%, -0.6%, 0); }
+}
+
+@media (min-width: 640px) {
+  .stage { display: none; }
+}
+
+@media (max-height: 720px) {
+  .stage {
+    top: 5.25rem;
+    width: min(70vw, 19rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    animation: none;
+  }
+}

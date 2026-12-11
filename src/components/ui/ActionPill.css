@@ -1,0 +1,98 @@
+.action-pill {
+  --action-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 4.25rem;
+  align-items: center;
+  gap: 1.7rem;
+  overflow: hidden;
+  border-radius: var(--bp-radius);
+  padding: 0.42rem 0.46rem 0.42rem 1.8rem;
+  white-space: nowrap;
+  background: var(--color-red);
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  transition: color 420ms var(--action-ease), transform 600ms var(--action-ease), box-shadow 600ms var(--action-ease);
+  will-change: transform;
+}
+.action-pill__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--color-char);
+  transform: translateY(102%);
+  transition: transform 520ms var(--action-ease);
+}
+.action-pill__label { will-change: opacity, transform; }
+.action-pill__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 3.35rem;
+  height: 3.35rem;
+  place-items: center;
+  border-radius: calc(var(--bp-radius) - 1px);
+  background: var(--color-bone);
+  color: var(--color-red);
+  transition: transform 520ms var(--action-ease);
+  will-change: opacity, transform;
+}
+.action-pill:hover,
+.action-pill:focus-visible,
+.action-pill.is-diving {
+  color: var(--color-bone);
+  transform: scale(1.055);
+  box-shadow: 0 22px 60px color-mix(in srgb, var(--color-red) 28%, transparent);
+}
+.action-pill:hover .action-pill__fill,
+.action-pill:focus-visible .action-pill__fill,
+.action-pill.is-diving .action-pill__fill { transform: translateY(0); }
+.action-pill:hover .action-pill__icon,
+.action-pill:focus-visible .action-pill__icon { transform: translateX(0.15rem); }
+.action-pill.is-diving-instant,
+.action-pill.is-diving-instant .action-pill__fill { transition: none; }
+/* Scroll-scrubbed while diving: the arrow follows the scroll, not a timer. */
+.action-pill.is-diving .action-pill__icon { transition: none; }
+
+@media (max-width: 639px) {
+  .action-pill { min-height: 3.8rem; gap: 1.15rem; padding-left: 1.35rem; font-size: 0.75rem; }
+  .action-pill__icon { width: 2.95rem; height: 2.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-pill,
+  .action-pill__fill,
+  .action-pill__icon { transition: none; }
+}
+
+/* A2Z: the mowing / Canal Street pill — Geist label, ink circle arrow. */
+.action-pill {
+  min-height: 3.5rem;
+  gap: 1.1rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.action-pill__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+@media (max-width: 639px) {
+  .action-pill { min-height: 3.25rem; font-size: 0.9375rem; padding-left: 1.25rem; }
+  .action-pill__icon { width: 2.5rem; height: 2.5rem; }
+}
+/* A2Z: the pill grows to fill the screen on the dive into Projects; it goes
+   coal as it grows, so the hand-off is black into black, not a red flash. */
+.action-pill.is-diving { background: var(--color-coal); transition: background-color 300ms ease, color 420ms var(--action-ease), transform 600ms var(--action-ease), box-shadow 600ms var(--action-ease); }
+.action-pill.is-diving .action-pill__fill { background: var(--color-coal); }

@@ -1,0 +1,274 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding-block: 0;
+  border: 0;
+  border-radius: var(--bp-radius);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 420ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease;
+}
+
+.action {
+  padding-left: 2rem;
+  padding-right: 2.5rem;
+  background: var(--color-red);
+  color: var(--color-bone);
+}
+
+.menu {
+  padding-inline: 1.15rem;
+  background: var(--color-soot);
+  color: var(--color-bone);
+  transition:
+    background-color 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 300ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu:hover,
+.menu:focus-visible,
+.menu[data-active="true"] {
+  background: var(--color-red);
+  color: var(--color-bone);
+}
+
+.label {
+  display: block;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fixed slot so swapping Menu ⇄ Close never resizes the button or shifts the bar. */
+.menu .label {
+  width: 3em;
+  text-align: center;
+}
+
+.arrow,
+.dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.arrow {
+  left: 1.15rem;
+  display: grid;
+  width: 1rem;
+  height: 1rem;
+  place-items: center;
+  opacity: 0;
+  transform: translate(-0.8rem, -50%);
+  transition: opacity 220ms ease, transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arrow svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.dot {
+  right: 1.25rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 1;
+  transition: opacity 180ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.action:hover,
+.action:focus-visible {
+  background: var(--case-accent, var(--color-red-hover));
+}
+
+.action:hover .arrow,
+.action:focus-visible .arrow {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.action:hover .dot,
+.action:focus-visible .dot {
+  opacity: 0;
+  transform: translate(0.75rem, -50%);
+}
+
+.action:hover .label,
+.action:focus-visible .label {
+  transform: translateX(0.9rem);
+}
+
+.menuDots {
+  position: relative;
+  display: inline-flex;
+  width: 0.88rem;
+  height: 0.88rem;
+  align-items: center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menuDots span {
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+  transition:
+    left 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    right 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menuDots span:first-child { left: 0; }
+.menuDots span:last-child { right: 0; }
+
+.menu:hover .menuDots,
+.menu:focus-visible .menuDots,
+.menu[data-active="true"] .menuDots {
+  transform: rotate(90deg);
+}
+
+.menu:hover .menuDots span:first-child,
+.menu:focus-visible .menuDots span:first-child {
+  transform: translateY(calc(-50% - 0.08rem));
+}
+
+.menu:hover .menuDots span:last-child,
+.menu:focus-visible .menuDots span:last-child {
+  transform: translateY(calc(-50% + 0.08rem));
+}
+
+.menu[data-active="true"] .menuDots {
+  transform: rotate(0deg);
+}
+
+.menu[data-active="true"] .menuDots span {
+  left: 50%;
+  right: auto;
+  width: 1rem;
+  height: 1.5px;
+  border-radius: 999px;
+}
+
+.menu[data-active="true"] .menuDots span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.menu[data-active="true"] .menuDots span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (min-width: 640px) {
+  .button { height: 3rem; font-size: 0.8125rem; }
+  .action { padding-left: 2rem; padding-right: 2.5rem; }
+  .menu { padding-inline: 1.5rem; }
+  .arrow { left: 1.35rem; }
+  .dot { right: 1.5rem; }
+}
+
+/* Phones: logo and a soot Menu button only (same two-dot icon as desktop).
+   The hero carries "Start a project". */
+@media (max-width: 639px) {
+  .action { display: none; }
+  .button { height: 3rem; font-size: 0.75rem; letter-spacing: 0.04em; }
+  .menu,
+  .menu:focus-visible { background: var(--color-soot); color: var(--color-bone); }
+}
+
+/* Touch screens keep :hover after a tap, which would leave the dots stuck in
+   their hover pose once the menu closes. Only real hover gets that effect. */
+@media (hover: none) {
+  .menu:not([data-active="true"]):hover .menuDots { transform: none; }
+  .menu:not([data-active="true"]):hover .menuDots span { transform: translateY(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .label,
+  .arrow,
+  .dot,
+  .menuDots,
+  .menuDots span { transition: none; }
+}
+
+/* ------------------------------------------------------------------
+   A2Z: the mowing site's pill bar. Geist labels, full pills, the action
+   is an ink pill carrying a red circle with an arrow.
+   ------------------------------------------------------------------ */
+.button {
+  height: 2.75rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.action {
+  padding-left: 1.25rem;
+  padding-right: 3.25rem;
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+.action:hover,
+.action:focus-visible { background: var(--color-ink); }
+.action .arrow { display: none; }
+.action:hover .label,
+.action:focus-visible .label { transform: none; }
+.dot {
+  right: 0.3rem;
+  width: 2.15rem;
+  height: 2.15rem;
+  background: var(--color-red);
+  display: grid;
+  place-items: center;
+}
+.dot::after {
+  content: "↗";
+  color: var(--color-bone);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.action:hover .dot,
+.action:focus-visible .dot { opacity: 1; transform: translateY(-50%) rotate(45deg); }
+.menu {
+  padding-inline: 1.15rem;
+  background: rgb(253 252 251 / 0.95);
+  color: var(--color-ink);
+}
+.menu:hover,
+.menu:focus-visible,
+.menu[data-active="true"] { background: var(--color-red); color: var(--color-bone); }
+@media (min-width: 640px) {
+  .button { height: 2.75rem; font-size: 0.875rem; }
+  .action { padding-left: 1.25rem; padding-right: 3.25rem; }
+  .dot { right: 0.3rem; }
+}
+@media (max-width: 639px) {
+  .button { height: 2.75rem; font-size: 0.875rem; letter-spacing: -0.01em; }
+  .menu,
+  .menu:focus-visible { background: rgb(253 252 251 / 0.95); color: var(--color-ink); }
+}

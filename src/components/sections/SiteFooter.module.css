@@ -1,0 +1,260 @@
+.stage {
+  position: relative;
+  z-index: 0;
+  height: 85svh;
+  background: var(--color-coal);
+}
+
+.footer {
+  position: fixed;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 85svh;
+  visibility: hidden;
+  overflow: visible;
+  flex-direction: column;
+  padding: clamp(2.25rem, 5vh, 3.5rem) var(--bp-gut) 1.25rem;
+  background: var(--color-coal);
+  color: var(--color-bone);
+}
+
+/* A local backing strip for the departing Work panel's rounded corners.
+   It belongs to the hidden footer layer, so the rest of the site stays paper. */
+.footer::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 64px;
+  background: var(--color-coal);
+  content: "";
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--bp-hairline);
+}
+
+.eyebrow,
+.label,
+.legal {
+  color: var(--color-steel);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.email {
+  color: inherit;
+  font-size: clamp(2rem, 5.25vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.email,
+.contactGrid a,
+.legal a { transition: opacity 250ms ease; }
+
+.legal a:hover { opacity: 0.55; }
+
+.email,
+.underlined {
+  position: relative;
+  width: fit-content;
+}
+
+.email::after,
+.underlined::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.12em;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 450ms var(--ease-out-expo);
+}
+
+.email:hover::after,
+.underlined:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr;
+  gap: clamp(2rem, 7vw, 8rem);
+  padding-top: clamp(1.75rem, 4vh, 3rem);
+  font-size: clamp(0.92rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.contactGrid address { font-style: normal; }
+.contactGrid a { color: inherit; text-decoration: none; }
+.label { margin-bottom: 1.15rem; }
+
+.addressLink {
+  display: flex;
+  width: max-content;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.addressLink span {
+  display: block;
+  transition: transform 550ms var(--ease-out-expo);
+}
+
+/* The longest first line stays anchored; the shorter lines travel until the
+   three right edges meet, matching the reference's left-to-right recompose. */
+.addressLink span:nth-child(2) { --address-shift: 2.6em; }
+.addressLink span:nth-child(3) { --address-shift: 3.0em; }
+.addressLink:hover span { transform: translateX(var(--address-shift, 0)); }
+
+.socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.motionLink {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+}
+
+.motionLink > span:first-child {
+  width: 0;
+  overflow: hidden;
+  font-size: 0.76em;
+  opacity: 0;
+  transform: translate(-0.5rem, 0.1em);
+  transition: width 450ms var(--ease-out-expo), opacity 250ms ease, transform 450ms var(--ease-out-expo);
+}
+
+.motionLink > span:last-child {
+  transition: transform 450ms var(--ease-out-expo);
+}
+
+.motionLink:hover > span:first-child {
+  width: 1.5rem;
+  opacity: 1;
+  transform: translate(0, 0.1em);
+}
+
+.motionLink:hover > span:last-child {
+  transform: translateX(0.2rem);
+}
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: auto;
+  padding: clamp(2rem, 4vh, 3.25rem) 0 clamp(1.25rem, 2.5vh, 2rem);
+  font-size: clamp(4.5rem, 13.25vw, 15.5rem);
+  font-weight: 650;
+  line-height: 0.68;
+  letter-spacing: -0.09em;
+  white-space: nowrap;
+}
+
+.period { color: var(--color-red); }
+
+.legal {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bp-hairline);
+}
+
+.policyLinks { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.policyLinks a { color: inherit; text-decoration: none; }
+/* The policy being viewed: brighter, dotted, and plain text (see CurrentLink). */
+.policyLinks [aria-current="page"] { color: var(--color-bone); }
+.policyLinks [aria-current="page"]::before {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-red);
+  content: "";
+  vertical-align: middle;
+}
+
+.legal > a {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-bone) 25%, transparent);
+  border-radius: 50%;
+  color: var(--color-bone);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+@media (max-width: 800px) {
+  .footer { padding-top: 2rem; }
+  .head { grid-template-columns: 1fr; }
+  .email { overflow-wrap: anywhere; }
+  .contactGrid { grid-template-columns: 1fr 1fr; }
+  .socials { grid-column: 1 / -1; }
+  .wordmark { padding-top: 2rem; font-size: 15vw; }
+}
+
+@media (scripting: none) {
+  .footer { visibility: visible; }
+}
+
+@media (max-width: 520px) {
+  .socials { grid-column: auto; }
+  .wordmark { font-size: 14.5vw; }
+  .legal { grid-template-columns: 1fr auto; }
+  .policyLinks { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: .8rem; }
+}
+
+/* ------------------------------------------------------------ A2Z footer */
+.list { display: grid; gap: 0.15rem; margin: 0; padding: 0; list-style: none; }
+.list a { display: inline-flex; gap: 0.6rem; }
+.num { color: var(--color-red); font-family: var(--font-mono); font-size: 0.72em; letter-spacing: 0.08em; padding-top: 0.25em; }
+.copy { display: grid; }
+.contactGrid { grid-template-columns: 1fr 1.2fr 1fr; }
+.wordmark { font-family: var(--font-display); font-variation-settings: "opsz" 96, "wdth" 80; font-weight: 700; font-size: clamp(3.5rem, 10.5vw, 13rem); letter-spacing: -0.05em; }
+@media (max-width: 800px) {
+  .footer { overflow-y: auto; overscroll-behavior: contain; }
+  .contactGrid { grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; font-size: 0.875rem; line-height: 1.45; }
+  .contactGrid > section[aria-label="Services"] { grid-column: 1 / -1; }
+  .contactGrid > section[aria-label="Services"] .list { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+  .wordmark { font-size: 12.5vw; }
+}
+@media (max-width: 639px) {
+  /* room for the sticky Call / Text bar */
+  .footer { padding-bottom: calc(1.25rem + 64px); }
+}
+@media (max-width: 639px) {
+  .stage, .footer { height: 100svh; }
+  .head { padding-bottom: 1.25rem; }
+  .contactGrid { padding-top: 1.25rem; }
+  .socials { flex-direction: row; flex-wrap: wrap; gap: 0.2rem 1rem; }
+  .socials .label { flex-basis: 100%; }
+  .wordmark { padding: 1rem 0; font-size: 11vw; }
+}

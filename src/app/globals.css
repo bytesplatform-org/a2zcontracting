@@ -1,0 +1,477 @@
+@import "tailwindcss";
+
+/* ============================================================
+   A2Z CONTRACTING
+   Coal and bone, one red. Heavy type, quiet everything else.
+   Every colour on the site, CSS or WebGL, comes from these tokens
+   (src/lib/theme.ts reads them for the canvas).
+   ============================================================ */
+
+/* static: emit every token, even unused ones, so theme.ts can read them. */
+@theme static {
+  --color-coal: #141011;
+  --color-soot: #241c1d;
+  --color-ink: #120e0f;
+  --color-bone: #f6f3f1;
+  --color-paper: #fdfcfb;
+
+  --color-red: #c20913;
+  --color-red-hover: #a5070f;
+  --color-char: #8e1016;
+  --color-flare: #ff5a5f;
+
+  --color-steel: #9aa3ab;
+  --color-rebar: #4a4f55;
+  --color-oak: #c9a679;
+
+  /* Legacy names the engine still uses: mute text is steel, "blue" is red. */
+  --color-ink-mute: #9aa3ab;
+  --color-blue: #c20913;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-statement: var(--font-shoulders), "Big Shoulders", var(--font-display);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-heavy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* the brief's knobs, in one place */
+  --bp-bg: var(--color-coal);
+  --bp-text: var(--color-bone);
+  --bp-accent: var(--color-red);
+
+  --bp-gut: 1.5rem;          /* page gutter */
+  --bp-radius: 999px;        /* buttons and chips: full pills, like the mowing site */
+  --bp-card: clamp(1.25rem, 2.2vw, 1.75rem); /* card corners */
+  --bp-panel: clamp(1.75rem, 3.5vw, 2.5rem); /* stacked panel corners (Canal Street) */
+  --bp-hairline: rgb(246 243 241 / 0.12);
+}
+
+/* Bone surfaces (the services sheet, the stats panel, the estimate form):
+   ink text, rebar for quiet text, darker hairlines. */
+.on-bone {
+  --bp-text: var(--color-ink);
+  --bp-hairline: rgb(18 14 15 / 0.14);
+  color: var(--color-ink);
+}
+
+@media (min-width: 640px) {
+  :root { --bp-gut: 2rem; }
+}
+@media (min-width: 1024px) {
+  :root { --bp-gut: 2.75rem; }
+}
+
+@layer base {
+  html {
+    /* the mask canvas bleeds past the gutter on purpose; clip it here so the
+       bleed never becomes a horizontal scrollbar */
+    overflow-x: clip;
+    background-color: var(--bp-bg);
+    color-scheme: dark;
+    /* The native scrollbar is hidden; ScrollIndicator shows progress instead. */
+    scrollbar-width: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    /* transparent: html carries the coal, so the hero's framed photo (-z,
+       under the WebGL canvas) is not painted over by the body */
+    background-color: transparent;
+    color: var(--bp-text);
+    font-family: var(--font-sans);
+    /* nothing in this composition may cause sideways scroll */
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  ::selection { background: var(--color-red); color: var(--color-bone); }
+
+  :focus-visible {
+    outline: 2px solid var(--bp-accent);
+    outline-offset: 5px;
+    border-radius: 4px;
+  }
+
+  /* Page scrollbar only; inner scroll areas (textareas, panels) keep theirs. */
+  html::-webkit-scrollbar { display: none; }
+}
+
+@layer components {
+  /* ------------------------------------------------------- display type
+     Bricolage at its tallest optical size, narrowed: the site's headline voice. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-variation-settings: "opsz" 96, "wdth" 88;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  /* Canal Street statement lines: uppercase, condensed, heavy. */
+  .statement {
+    font-family: var(--font-statement);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.86;
+  }
+
+  /* Mowing-site eyebrow: mono caps in a dark glass pill with a red dot. */
+  .eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--color-bone);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .eyebrow-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-red);
+    flex: none;
+  }
+  .on-bone .eyebrow-pill { background: rgb(18 14 15 / 0.06); color: var(--color-ink); }
+
+  /* Canal Street marker highlight on the key phrase. */
+  .marker {
+    background: linear-gradient(transparent 12%, var(--color-red) 12%, var(--color-red) 92%, transparent 92%);
+    color: var(--color-bone);
+    padding: 0 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Small uppercase labels (eyebrows, button labels, meta). */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Primary action (mowing / Canal Street): red pill, Geist label, the
+     arrow sits in a dark circle on the right. */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    min-height: 52px;
+    padding: 0.375rem 0.375rem 0.375rem 1.4rem;
+    border-radius: 999px;
+    background: var(--color-red);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: background-color 0.3s var(--ease-heavy);
+  }
+  .btn-primary:hover { background: var(--color-red-hover); }
+  .btn-primary > svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.8rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    flex: none;
+    transition: transform 0.4s var(--ease-heavy);
+  }
+  .btn-primary:hover > svg { transform: rotate(45deg); }
+  .btn-primary:not(:has(> svg)) { padding-right: 1.4rem; }
+
+  /* Secondary action: translucent glass pill. */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    background: rgb(246 243 241 / 0.1);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: var(--bp-text);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: background-color 0.3s var(--ease-heavy), color 0.3s var(--ease-heavy);
+  }
+  .btn-ghost:hover { background: rgb(246 243 241 / 0.2); }
+  .on-bone .btn-ghost { background: rgb(18 14 15 / 0.07); }
+  .on-bone .btn-ghost:hover { background: rgb(18 14 15 / 0.14); }
+
+  /* ---------------------------------------------------------- the word */
+  .hero-word {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-variation-settings: "opsz" 96, "wdth" 88;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    /* Text keeps its ink color above the masked card animation. */
+    color: var(--bp-text);
+    will-change: transform;
+    /* the box must contain the descenders, or they reach the footer */
+    padding-bottom: 0.1em;
+
+    /* phone: three lines, the rotating word on a fourth */
+    font-size: clamp(2.6rem, 13.5vw, 5rem);
+  }
+
+  /* Each line is its own nowrap run, so the only place it may break is
+     between them, never mid-word. */
+  .hero-line { display: block; white-space: nowrap; }
+
+  /* The rotating last word: every option stacked in one grid cell, so the
+     box is as wide as the widest and nothing reflows as it turns. */
+  .hero-rotator {
+    display: grid;
+    color: var(--color-red);
+    overflow: hidden;
+    /* room for descenders inside the clip */
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .hero-rotator-word { grid-area: 1 / 1; }
+  .hero-rotator-word:not([data-first]) { opacity: 0; }
+  .hero-word:not([data-morph="done"]) .hero-rotator {
+    opacity: 0;
+    animation: hero-morph-failsafe 0.01s 2.5s forwards;
+  }
+  .hero-word[data-morph="done"] .hero-rotator { transition: opacity 0.6s var(--ease-out-expo); }
+
+  @media (min-width: 640px) {
+    .hero-word { font-size: clamp(4rem, 12vw, 7.5rem); }
+    .hero-rotator { display: inline-grid; vertical-align: top; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-word {
+      font-size: clamp(4.25rem, 7.2vw, 8.5rem);
+      letter-spacing: -0.035em;
+    }
+  }
+
+  /* ------------------------------------------------ the morph reveal
+     Letters wait hidden only while the morph is pending. Hero.tsx flips
+     data-morph to "run" (threshold filter on) and then "done" (filter off,
+     plain text). If the script never gets there, the failsafe shows the word
+     anyway — it can never be stuck invisible. */
+  .hero-word[data-morph="pending"] .hero-char {
+    opacity: 0;
+    animation: hero-morph-failsafe 0.01s 2.5s forwards;
+  }
+  .hero-word[data-morph="run"] {
+    filter: url(#hero-morph);
+  }
+
+  /* The hero foot (meta line, phone CTA) waits hidden from the first paint
+     too, so the server-rendered copy never flashes before its entrance.
+     Hero.tsx hands over to GSAP ("run"); the failsafe shows it regardless. */
+  [data-hero-foot][data-foot="pending"] :is([data-meta-part], [data-meta-slash], [data-hero-cta], [data-hero-source]) {
+    opacity: 0;
+    animation: hero-foot-failsafe 0.01s 2.5s forwards;
+  }
+
+  .hero-period {
+    display: inline-block;
+    /* big enough to carry the brand red on coal */
+    color: var(--color-red);
+    transform-origin: 50% 78%;
+    will-change: transform;
+  }
+
+  /* ------------------------------------------------- supporting marks */
+  .hero-mark {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    /* it must never wrap; two lines of label turns a control into a blob */
+    white-space: nowrap;
+    border: 1px solid var(--bp-hairline);
+    border-radius: var(--bp-radius);
+    padding: 0.45rem 0.8rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--bp-text);
+    background: rgb(246 243 241 / 0.06);
+    transition:
+      border-color 0.5s var(--ease-out-expo),
+      color 0.5s var(--ease-out-expo);
+  }
+
+  .hero-pill:hover { border-color: var(--color-flare); color: var(--color-flare); }
+
+  @media (min-width: 640px) {
+    .hero-pill { padding: 0.55rem 1.1rem; font-size: 0.8125rem; }
+  }
+
+  .hero-dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--bp-radius);
+    background: var(--bp-accent);
+  }
+
+  .hero-meta {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-mute);
+  }
+
+
+}
+
+@keyframes hero-morph-failsafe {
+  to { opacity: 1; }
+}
+
+@keyframes hero-foot-failsafe {
+  to { opacity: 1; }
+}
+
+
+/* ============================================================
+   Fallbacks — the composition must read with no JS, no WebGL
+   and no motion. In all three cases the type is simply there.
+   ============================================================ */
+
+/* With no JS the cover is never painted, so the composition is simply there.
+   Hiding the canvas outright removes any chance of an unrendered artefact. */
+@media (scripting: none) {
+  .hero-word[data-morph] :is(.hero-char, .hero-rotator) { opacity: 1; animation: none; }
+  [data-hero-foot][data-foot] :is([data-meta-part], [data-meta-slash], [data-hero-cta], [data-hero-source]) { opacity: 1; animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word[data-morph] :is(.hero-char, .hero-rotator) { opacity: 1; animation: none; }
+  [data-hero-foot][data-foot] :is([data-meta-part], [data-meta-slash], [data-hero-cta], [data-hero-source]) { opacity: 1; animation: none; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* While the site loader is up (set by RouteTransition), CSS intros wait with
+   the GSAP ones, so every entrance plays after the reveal, not under it. */
+html[data-site-loading] *,
+html[data-site-loading] *::before,
+html[data-site-loading] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Canal Street ticker: a seamless CSS loop; reverses while scrolling up
+   (data-dir set by the ticker's scroll listener). */
+.ticker-track { animation: ticker 38s linear infinite; }
+.ticker[data-dir="up"] .ticker-track { animation-direction: reverse; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* ============================================================
+   THE A TO Z EDITION, red & black.
+   Shopify Editions' frame (top bar, chapter rail, serif voice),
+   ERA's transitions, Foakh's line art, Canal Street's statements,
+   the A2Z Mowing & Plowing brand: coal, bone, one red.
+   ============================================================ */
+.edition {
+  --ed-paper: var(--color-bone);
+  --ed-ink: var(--color-ink);
+  --ed-cream: var(--color-bone);
+  --ed-rail: 15rem;
+  background: var(--color-coal);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+}
+.ed-title {
+  font-family: var(--font-display);
+  font-weight: 640;
+  font-variation-settings: "opsz" 96, "wdth" 88;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.ed-serif {
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+.ed-dropcap::first-letter {
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  color: var(--color-red);
+  float: left;
+  font-size: 2.35em;
+  line-height: 0.78;
+  margin: 0.06em 0.06em 0 -0.04em;
+}
+.ed-mono {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.ed-card {
+  border-radius: 1rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.04);
+}
+.ed-rail-link { display: flex; align-items: baseline; gap: 0.4rem; }
+.ed-rail-link .ed-leader { flex: 1; border-bottom: 1.5px dotted currentColor; opacity: 0; transform: translateY(-0.25em); transition: opacity 0.3s ease; }
+.ed-rail-link[data-active="true"] .ed-leader { opacity: 0.6; }
+.ed-rail-link[data-active="true"] .ed-num { color: var(--color-red); opacity: 1; }
+[data-ed-rail], [data-ed-top] { --ed-fg: var(--color-bone); --ed-btn: var(--color-red); --ed-btn-fg: var(--color-bone); transition: color 0.3s ease; }
+[data-ed-rail][data-tone="light"], [data-ed-top][data-tone="light"], [data-probe][data-tone="light"] { --ed-fg: var(--color-ink); }
+[data-probe][data-tone="dark"] { --ed-fg: var(--color-bone); }
+[data-probe] { transition: color 0.3s ease; }
+/* the arc text spins slowly (ERA's curved line) */
+@keyframes ed-spin { to { transform: rotate(360deg); } }
+.ed-spin { animation: ed-spin 40s linear infinite; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) { .ed-spin { animation: none; } }
+
+/* hero layers: each prop bobs on its own clock; fills fade with the etch */
+@keyframes ed-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.4vh; } }
+.edition [data-props] [data-float] { animation: ed-bob 6.5s ease-in-out infinite; }
+.edition [data-props] [data-layer]:nth-child(2n) [data-float] { animation-duration: 8s; animation-delay: -2s; }
+.edition [data-props] [data-layer]:nth-child(3n) [data-float] { animation-duration: 5.5s; animation-delay: -3.5s; }
+.edition [data-props] [data-fill] { fill-opacity: var(--ed-fill, 1); }
+.edition [data-props] [data-layer] { will-change: transform, opacity; opacity: 0; }
+.edition [data-props] [data-layer] img { filter: grayscale(calc(1 - var(--ed-fill, 1))) contrast(calc(2 - var(--ed-fill, 1))); }
+@media (max-width: 767px) { .edition [data-props] [data-layer] { scale: 1.7; } }
+@media (prefers-reduced-motion: reduce) { .edition [data-props] [data-float] { animation: none; } }

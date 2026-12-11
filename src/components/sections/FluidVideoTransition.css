@@ -1,0 +1,77 @@
+/* Reel pill: scales up while a red fill wipes in from the bottom. */
+.reel-button {
+  --reel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1);
+  transition: transform 1s var(--reel-ease), color 1s var(--reel-ease);
+  will-change: transform;
+}
+
+.reel-button:hover,
+.reel-button:focus-visible {
+  transform: scale(1.08);
+  color: var(--color-bone);
+}
+
+.reel-button:active {
+  transform: scale(1.02);
+  transition-duration: 0.15s;
+}
+
+.reel-button__fill {
+  transform: translateY(101%);
+  transition: transform 0.5s var(--reel-ease);
+}
+
+.reel-button:hover .reel-button__fill,
+.reel-button:focus-visible .reel-button__fill {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-button,
+  .reel-button__fill {
+    transition: none;
+  }
+}
+
+/* Diving into the pill: hold the filled state; -instant skips the wipe. */
+.reel-button.is-diving { color: var(--color-bone); }
+.reel-button.is-diving .reel-button__fill { transform: translateY(0); }
+.reel-button.is-diving-instant,
+.reel-button.is-diving-instant .reel-button__fill { transition: none; }
+
+/* Fallback Play: hidden while the fluid reel runs (its own Play Reel takes
+   over), shown under reduced motion and when IntroExperience flags a fallback. */
+.reel-fallback-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(0deg, rgb(20 16 17 / 0.45), rgb(20 16 17 / 0.15));
+  color: var(--color-bone);
+  cursor: pointer;
+}
+.reel-fallback-play__icon {
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 7vw, 5.5rem);
+  height: clamp(3.5rem, 7vw, 5.5rem);
+  border-radius: 999px;
+  background: var(--color-red);
+  transition: background-color 0.3s var(--ease-heavy);
+}
+.reel-fallback-play__icon svg { width: 34%; transform: translateX(6%); }
+.reel-fallback-play:hover .reel-fallback-play__icon,
+.reel-fallback-play:focus-visible .reel-fallback-play__icon { background: var(--color-red-hover); }
+.reel-fallback-play:focus-visible { outline: 2px solid var(--color-red); outline-offset: 4px; }
+[data-fluid-transition][data-reel-fallback] .reel-fallback-play { display: flex; }
+/* The video stays visible in a fallback, so it can carry the button. */
+[data-fluid-transition][data-reel-fallback] [data-fluid-video] { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .reel-fallback-play { display: flex; }
+}
