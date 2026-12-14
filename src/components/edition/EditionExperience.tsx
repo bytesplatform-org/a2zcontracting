@@ -19,7 +19,7 @@ import { Closing, Comparison, Ticker } from "@/components/sections/panel/Stateme
 import { chapters, edition, railItems } from "@/data/edition";
 import { manifesto, stats } from "@/data/content";
 import { estimateAnchor, serviceArea, site } from "@/data/site";
-import { mountScroll } from "@/lib/animation/scroll";
+import { glideTo, isProgrammaticScroll, mountScroll } from "@/lib/animation/scroll";
 import { prefersReducedMotion } from "@/lib/animation/prefs";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -259,7 +259,7 @@ function Trades() {
                 id={chapter.id}
                 data-trade
                 aria-labelledby={`${chapter.id}-title`}
-                className="relative grid h-auto w-screen shrink-0 items-center gap-8 px-[clamp(1.25rem,3vw,2.5rem)] py-24 md:h-full md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:py-0 lg:w-[calc(100vw-var(--ed-rail))] lg:pl-8"
+                className="relative flex h-auto w-screen shrink-0 flex-col gap-10 px-[clamp(1.25rem,3vw,2.5rem)] py-24 md:h-full md:flex-row md:items-center md:justify-center md:gap-[clamp(2.5rem,5vw,6rem)] md:px-[clamp(2.5rem,4vw,4.5rem)] md:py-0 lg:w-[calc(100vw-var(--ed-rail))]"
               >
                 {/* the separator between two trades: a hairline with a red knot in the middle
                     (vertical on the sideways strip, horizontal when the trades stack) */}
@@ -270,19 +270,7 @@ function Trades() {
                     <span className="h-px flex-1 bg-ink/15 md:h-auto md:w-px" />
                   </div>
                 )}
-                <div data-trade-copy>
-                  <p className="flex items-baseline gap-4">
-                    <span className="ed-serif text-[clamp(3rem,6vw,6rem)] italic leading-none text-red">{chapter.numeral}</span>
-                    <span className="ed-mono text-ink/55">{s.audience}</span>
-                  </p>
-                  <h3 id={`${chapter.id}-title`} data-trade-title className="ed-title mt-3 text-[clamp(3.4rem,8.4vw,9rem)]">{chapter.title}</h3>
-                  <p className="ed-serif ed-dropcap mt-6 max-w-[22ch] text-[clamp(1.6rem,2.5vw,2.5rem)]">{chapter.statement}</p>
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    <a href={estimateAnchor} data-estimate-open className="btn-primary">Contact us<Arrow /></a>
-                    {s.project && <a href="#projects" className="btn-ghost">See it built</a>}
-                  </div>
-                </div>
-                <div className="relative h-[52svh] md:h-[68svh]">
+                <div className="relative h-[52svh] w-full md:h-[68svh] md:w-[46%] md:max-w-[50rem] md:shrink-0">
                   <div data-trade-photo className="absolute inset-0 overflow-hidden rounded-[1.5rem] bg-ink [clip-path:inset(0_0_0_0_round_1.5rem)]">
                     {s.image ? (
                       <Image data-trade-img src={s.image.src} alt={s.image.alt} fill sizes="(min-width:768px) 45vw, 92vw" className="scale-[1.15] object-cover" />
@@ -304,6 +292,18 @@ function Trades() {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                </div>
+                <div data-trade-copy className="md:min-w-0 md:max-w-[36rem] md:flex-1">
+                  <p className="flex items-baseline gap-4">
+                    <span className="ed-serif text-[clamp(3rem,6vw,6rem)] italic leading-none text-red">{chapter.numeral}</span>
+                    <span className="ed-mono text-ink/55">{s.audience}</span>
+                  </p>
+                  <h3 id={`${chapter.id}-title`} data-trade-title className="ed-title mt-3 text-[clamp(3.4rem,8.4vw,9rem)]">{chapter.title}</h3>
+                  <p className="ed-serif ed-dropcap mt-6 max-w-[22ch] text-[clamp(1.6rem,2.5vw,2.5rem)]">{chapter.statement}</p>
+                  <div className="mt-7 flex flex-wrap gap-2">
+                    <a href={estimateAnchor} data-estimate-open className="btn-primary">Contact us<Arrow /></a>
+                    {s.project && <a href="#projects" className="btn-ghost">See it built</a>}
                   </div>
                 </div>
               </article>
@@ -638,6 +638,17 @@ export default function EditionExperience() {
           start: () => pinST.start + distance() + HOLD(), end: () => pinST.start + distance() + HOLD() + OPEN(), invalidateOnRefresh: true,
           onUpdate: (self) => openLast(self.progress), onRefresh: (self) => openLast(self.progress),
         });
+        // when the reader stops inside the strip, it settles on the nearest trade,
+        // so a panel always rests whole and centred, never cut by the edge
+        const snapTrades = () => {
+          if (isProgrammaticScroll()) return;
+          const d = distance(), y = window.scrollY, s = pinST.start;
+          if (d <= 0 || y <= s + 2 || y >= s + d - 2) return;
+          const step = d / (chapters.length - 1);
+          const target = s + Math.round((y - s) / step) * step;
+          if (Math.abs(target - y) > 2) glideTo(target, 0.55);
+        };
+        ScrollTrigger.addEventListener("scrollEnd", snapTrades);
         gsap.to("[data-trades-bar]", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-trades-pin]", start: "top top", end: () => `+=${distance()}`, scrub: true } });
         gsap.utils.toArray<HTMLElement>("[data-trade]").forEach((panel) => {
           const photo = panel.querySelector("[data-trade-photo]");
@@ -650,7 +661,7 @@ export default function EditionExperience() {
           gsap.fromTo(titleEl, { xPercent: 18 }, { xPercent: -6, ease: "none", scrollTrigger: { ...st, end: "right left" } });
           gsap.fromTo(card, { y: 80, rotate: -4, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, ease: "none", scrollTrigger: { ...st, start: "left 70%", end: "left 30%" } });
         });
-        return () => { tradeTween.current = null; };
+        return () => { ScrollTrigger.removeEventListener("scrollEnd", snapTrades); tradeTween.current = null; };
       });
       mm.add("(max-width: 767px)", () => {
         gsap.utils.toArray<HTMLElement>("[data-trade]").forEach((panel) => {
