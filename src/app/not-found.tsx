@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import Logo from "@/components/ui/Logo";
 
 export default function NotFound() {
   return (
     <section className="flex min-h-[100svh] flex-col justify-between px-[var(--bp-gut)] py-[var(--bp-gut)]">
-      <span className="hero-mark text-bone">
-        A2Z<span className="text-red">.</span>
-      </span>
+      <Link href="/" aria-label="A2Z Contracting home" className="w-fit">
+        <Logo variant="dark" alt="" priority sizes="160px" className="h-auto w-40" />
+      </Link>
 
       <div>
         <p className="hero-meta mb-5">Error 404</p>

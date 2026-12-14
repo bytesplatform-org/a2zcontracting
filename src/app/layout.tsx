@@ -67,6 +67,7 @@ const ORG_JSONLD = {
   legalName: site.legalName,
   url: site.url,
   image: `${site.url}/projects/covered-porch/01.webp`,
+  logo: `${site.url}/brand/logo-light.png`,
   description: DESCRIPTION,
   email: site.email,
   telephone: site.phoneHref.slice(4),

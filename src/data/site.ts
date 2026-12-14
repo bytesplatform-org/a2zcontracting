@@ -25,7 +25,7 @@ export const site = {
   // TODO(client): production domain. Until then the canonical URL comes from
   // NEXT_PUBLIC_SITE_URL, falling back to the local dev server.
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  // TODO(client): owners' names, logo files (public/brand/logo-dark.png, logo-light.png).
+  // TODO(client): owners' names. Logo: public/brand/ (logo-dark, logo-light, mark), from the client's file.
   links: {
     privacy: "/privacy-policy",
     terms: "/terms-conditions",

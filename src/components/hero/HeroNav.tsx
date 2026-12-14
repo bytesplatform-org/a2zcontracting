@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import NavButton from "../ui/NavButton";
 import SiteMenu from "./SiteMenu";
 import { estimateAnchor, sections, site } from "@/data/site";
+import Logo from "@/components/ui/Logo";
 
 /**
  * Deliberately not a navbar. An identity, one action, one control — thin
@@ -129,9 +130,7 @@ export default function HeroNav() {
         data-tone="dark"
         className="flex h-11 items-center gap-2.5 rounded-full bg-paper/95 pl-1.5 pr-5 text-ink shadow-[0_8px_30px_rgb(0_0_0/0.18)] backdrop-blur transition-opacity duration-300 hover:opacity-90"
       >
-        {/* TODO(client): logo files (public/brand/logo-dark.png / logo-light.png).
-            Until they arrive, a text mark; never a redrawn logo. */}
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-red font-sans text-[0.7rem] font-bold tracking-[-0.02em] text-bone">A2Z</span>
+        <Logo variant="mark" alt="" priority sizes="80px" className="ml-2 h-7 w-auto" />
         <span className="text-[0.95rem] font-semibold leading-none tracking-[-0.02em]">
           A2Z <span className="font-normal text-ink/60">Contracting</span>
         </span>

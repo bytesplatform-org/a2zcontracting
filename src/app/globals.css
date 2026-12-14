@@ -475,3 +475,9 @@ html[data-site-loading] *::after {
 .edition [data-props] [data-layer] img { filter: grayscale(calc(1 - var(--ed-fill, 1))) contrast(calc(2 - var(--ed-fill, 1))); }
 @media (max-width: 767px) { .edition [data-props] [data-layer] { scale: 1.7; } }
 @media (prefers-reduced-motion: reduce) { .edition [data-props] [data-float] { animation: none; } }
+
+/* the logo inside the home loader's house: in as the outline draws */
+/* transform only: the element's own translate (Tailwind's centring) stays as it is */
+@keyframes ed-logo-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ed-logo-in { animation: ed-logo-in 0.9s 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .ed-logo-in { animation: none; } }

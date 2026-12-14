@@ -3,6 +3,7 @@ import { services } from "@/data/services";
 import { sections, site } from "@/data/site";
 import CurrentLink from "@/components/ui/CurrentLink";
 import styles from "./SiteFooter.module.css";
+import Logo from "@/components/ui/Logo";
 
 /** On the home page the index jumps in place; elsewhere it leads back home. */
 export default function SiteFooter({ home = true }: { home?: boolean }) {
@@ -42,7 +43,7 @@ export default function SiteFooter({ home = true }: { home?: boolean }) {
           </section>
         </div>
 
-        <div className={styles.wordmark} aria-hidden><span>A2Z Contracting<span className={styles.period}>.</span></span></div>
+        <div className={styles.wordmark}><Logo variant="dark" sizes="(min-width:768px) 420px, 70vw" className="h-auto w-[min(70vw,26rem)]" /></div>
 
         <div className={styles.legal}>
           <p className={styles.copy}>

@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import EtchCanvas from "./EtchCanvas";
 import ProjectPile from "./ProjectPile";
+import Logo from "@/components/ui/Logo";
 import EstimateSheet from "./EstimateSheet";
 import { FilmBackdrop, SplitSeam, WordWindow } from "./Transitions";
 import { BlueprintLines, PropLayer } from "./HeroLayers";
@@ -35,7 +36,7 @@ function TopBar() {
   return (
     <header data-ed-top data-tone="dark" className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-4 px-[clamp(1rem,2vw,1.5rem)] py-3 text-[0.9rem] [&>*]:pointer-events-auto">
       <a href="#top" data-probe className="flex items-center gap-2 font-semibold tracking-[-0.02em] text-[var(--ed-fg)]">
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-red text-[0.55rem] font-bold text-bone">A2Z</span>
+        <Logo variant="mark" alt="" priority sizes="80px" className="h-7 w-auto" />
         {edition.topLeft}
         <span className="hidden font-normal opacity-55 sm:inline">{edition.season}</span>
       </a>
@@ -202,7 +203,7 @@ function Dome() {
     <section data-dome data-tone="light" aria-labelledby="dome-title" className="relative z-10 -mt-[100svh] [background:linear-gradient(transparent_100svh,var(--color-coal)_100svh)]">
       <div data-dome-panel className="relative mx-auto flex min-h-[115svh] w-[72%] flex-col items-center overflow-hidden bg-bone pt-[clamp(3rem,9vh,6rem)] text-ink [border-top-left-radius:50%_32%] [border-top-right-radius:50%_32%]">
         <div className="relative h-[min(70vw,34rem)] w-[min(70vw,34rem)]">
-        <p aria-hidden className="ed-serif absolute inset-0 grid place-items-center text-[clamp(2.4rem,5vw,4rem)] italic text-red">A to Z</p>
+        <div className="absolute inset-0 grid place-items-center"><Logo variant="light" sizes="(min-width:768px) 260px, 36vw" className="h-auto w-[46%]" /></div>
         <svg aria-hidden viewBox="0 0 600 600" className="ed-spin h-full w-full">
           <defs>
             <path id="dome-arc" d="M300,300 m-230,0 a230,230 0 1,1 460,0 a230,230 0 1,1 -460,0" />
@@ -402,7 +403,7 @@ function Footer() {
         </div>
         <a href={site.sister.href} target="_blank" rel="noopener" className="ed-serif text-[1.55rem] leading-[1.1] hover:text-red">Need mowing or snow plowing? Same family: {site.sister.name} ↗</a>
       </div>
-      <p aria-hidden className="ed-title mt-14 whitespace-nowrap text-[clamp(2.6rem,7vw,7rem)] leading-[0.8] text-bone/90">A2Z Contracting<span className="text-red">.</span></p>
+      <Logo variant="dark" alt="" sizes="(min-width:768px) 420px, 70vw" className="mt-14 h-auto w-[min(70vw,26rem)]" />
       <div className="mt-6 flex flex-wrap justify-between gap-3 text-[0.75rem] text-bone/55">
         <span>© 2026 {site.legalName}. All rights reserved.</span>
         <span>Dev. by Bytes Platform</span>
