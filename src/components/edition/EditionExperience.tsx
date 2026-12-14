@@ -250,7 +250,7 @@ function Trades() {
         {/* the strip is clipped to the right of the rail, so panels never slide under it */}
         <div data-trades-clip className="relative h-full md:absolute md:inset-y-0 md:left-0 md:right-0 md:overflow-hidden lg:left-[var(--ed-rail)]">
         <div data-trades-track className="flex h-full w-max flex-col md:flex-row">
-          {chapters.map((chapter) => {
+          {chapters.map((chapter, i) => {
             const s = chapter.service;
             const scope = s.spec.scope.split(/,\s*/);
             return (
@@ -261,6 +261,15 @@ function Trades() {
                 aria-labelledby={`${chapter.id}-title`}
                 className="relative grid h-auto w-screen shrink-0 items-center gap-8 px-[clamp(1.25rem,3vw,2.5rem)] py-24 md:h-full md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:py-0 lg:w-[calc(100vw-var(--ed-rail))] lg:pl-8"
               >
+                {/* the separator between two trades: a hairline with a red knot in the middle
+                    (vertical on the sideways strip, horizontal when the trades stack) */}
+                {i > 0 && (
+                  <div data-trade-sep aria-hidden className="pointer-events-none absolute inset-x-[clamp(1.25rem,3vw,2.5rem)] top-0 flex items-center md:inset-x-auto md:inset-y-[16%] md:left-0 md:-translate-x-1/2 md:flex-col">
+                    <span className="h-px flex-1 bg-ink/15 md:h-auto md:w-px" />
+                    <span className="mx-3 grid size-7 shrink-0 place-items-center rounded-full border border-ink/20 bg-bone md:mx-0 md:my-3"><span className="size-1.5 rounded-full bg-red" /></span>
+                    <span className="h-px flex-1 bg-ink/15 md:h-auto md:w-px" />
+                  </div>
+                )}
                 <div data-trade-copy>
                   <p className="flex items-baseline gap-4">
                     <span className="ed-serif text-[clamp(3rem,6vw,6rem)] italic leading-none text-red">{chapter.numeral}</span>
