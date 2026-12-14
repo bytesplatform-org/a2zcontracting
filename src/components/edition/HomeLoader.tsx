@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { lockScroll } from "@/lib/animation/scroll";
 import Logo from "@/components/ui/Logo";
+import { edition } from "@/data/edition";
 
 /**
- * The home page loader. "in-house, start to finish" arrives on a curve, then
+ * The home page loader. The tagline (edition.tagline) arrives on a curve, then
  * the curve bends into the outline of a house, the text running around it.
  * A red line draws the house over the words, the words let go, and the coal
  * lifts away: the red outline sits exactly on the hero's gable window (same
@@ -14,7 +15,7 @@ import Logo from "@/components/ui/Logo";
  * over to the hero.
  */
 
-const PHRASE = "in-house, start to finish";
+const PHRASE = edition.tagline;
 const COPIES = 4;
 const N = 180;
 

@@ -20,6 +20,7 @@ export const site = {
     embed: "https://www.google.com/maps?q=556+Verity+Street,+Nelsonville,+OH+45764&output=embed",
   },
   region: "Nelsonville & Athens County",
+  established: 2021,
   social: { facebook: "https://www.facebook.com/people/A2Z-Contracting/61594362115130/" },
   sister: { name: "A2Z Mowing & Plowing", href: "https://a2zmowingandplowingoh.vercel.app/" },
   // TODO(client): production domain. Until then the canonical URL comes from

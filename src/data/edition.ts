@@ -4,6 +4,7 @@
  * only; this file adds the editorial voice (titles, serif statements).
  */
 import { services, type Service } from "./services";
+import { site } from "./site";
 
 export const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
@@ -50,7 +51,9 @@ export const railItems = [
 
 export const edition = {
   topLeft: "A2Z Contracting",
-  season: "Nelsonville ’26",
+  season: `Est. ${site.established}`,
+  /** The script line over the hero title, and the words the loader runs round the house. */
+  tagline: "trusted crew, long-time partners",
   titleTop: "The",
   titleMid: ["A ", "to", " Z"],
   titleBottom: "Edition",

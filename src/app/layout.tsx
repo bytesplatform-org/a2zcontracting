@@ -59,12 +59,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// No ratings, reviews, prices or founding date: none are confirmed facts.
+// No ratings, reviews or prices: none are confirmed facts. Founded 2021 (client).
 const ORG_JSONLD = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
   name: site.name,
   legalName: site.legalName,
+  foundingDate: String(site.established),
   url: site.url,
   image: `${site.url}/projects/covered-porch/01.webp`,
   logo: `${site.url}/brand/logo-light.png`,

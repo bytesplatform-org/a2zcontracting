@@ -131,15 +131,15 @@ function Hero({ progress }: { progress: { current: number } }) {
             <span className="block overflow-hidden"><span data-title-line className="block text-[clamp(2.6rem,8.6vw,8.8rem)]">Contracting</span></span>
           </h1>
           {/* the serif line rides a curve over the title (the loader's line) */}
-          <svg data-title-script viewBox="0 0 1000 220" aria-label="in-house, start to finish" className="-mt-[5.5vw] w-[min(92vw,62rem)] overflow-visible">
+          <svg data-title-script viewBox="0 0 1000 220" aria-label={edition.tagline} className="-mt-[5.5vw] w-[min(92vw,62rem)] overflow-visible">
             <path id="hero-script-arc" d="M40,170 Q500,10 960,170" fill="none" />
-            <text className="fill-red" style={{ fontFamily: "var(--font-serif), 'Instrument Serif', serif", fontStyle: "italic", fontSize: 104, letterSpacing: "-0.02em" }}>
-              <textPath href="#hero-script-arc" startOffset="50%" textAnchor="middle">in-house, start to finish</textPath>
+            <text className="fill-red" style={{ fontFamily: "var(--font-serif), 'Instrument Serif', serif", fontStyle: "italic", fontSize: 84, letterSpacing: "-0.02em" }}>
+              <textPath href="#hero-script-arc" startOffset="50%" textAnchor="middle">{edition.tagline}</textPath>
             </text>
           </svg>
           <div data-title-split className="mt-6 flex w-full max-w-[64rem] items-center justify-between px-6 text-bone">
             <span className="ed-title text-[clamp(1.1rem,2.2vw,2rem)] uppercase">Built right</span>
-            <span className="ed-mono hidden text-bone/70 sm:block">Homes · Businesses</span>
+            <span className="ed-mono hidden text-bone/70 sm:block">Est. {site.established} · Homes · Businesses</span>
             <span className="ed-title text-[clamp(1.1rem,2.2vw,2rem)] uppercase">From A to Z</span>
           </div>
         </div>
@@ -405,7 +405,7 @@ function Footer() {
       </div>
       <Logo variant="dark" alt="" sizes="(min-width:768px) 420px, 70vw" className="mt-14 h-auto w-[min(70vw,26rem)]" />
       <div className="mt-6 flex flex-wrap justify-between gap-3 text-[0.75rem] text-bone/55">
-        <span>© 2026 {site.legalName}. All rights reserved.</span>
+        <span>© 2026 {site.legalName} · Est. {site.established}. All rights reserved.</span>
         <span>Dev. by Bytes Platform</span>
       </div>
       </div>
