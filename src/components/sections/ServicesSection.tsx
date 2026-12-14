@@ -29,7 +29,7 @@ type RingSettings = typeof DEFAULT_RING;
 const STORAGE_KEY = "a2z-services-ring-v1";
 
 const cardHref = (service: Service) => (service.project ? "#projects" : estimateAnchor);
-const cardAction = (service: Service) => (service.project ? servicesCopy.seeIt : "Get an estimate");
+const cardAction = (service: Service) => (service.project ? servicesCopy.seeIt : "Contact us");
 
 /** The photo, or a dark placeholder until the client sends one (TODO(client)). */
 function ServicePhoto({ service, className, sizes }: { service: Service; className: string; sizes: string }) {

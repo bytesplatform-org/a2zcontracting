@@ -11,7 +11,7 @@ export const hero = {
   descriptor:
     "Family-run contractor for homes and businesses across Nelsonville and Athens County: remodels, flooring, framing, decks, gutters, electrical and plumbing, one crew.",
   tagline: ["Bold work.", "Clean finish."],
-  ctaEstimate: "Get an Estimate",
+  ctaEstimate: "Contact us",
   ctaWork: "See the Work",
   cue: "Scroll to discover",
 };
@@ -203,15 +203,15 @@ export const area = {
 
 export const contact = {
   eyebrow: "10 — Let's Talk",
-  heading: "Tell us about the project.",
+  heading: "Get in touch.",
   lines: [
     { value: site.phone, label: "Call", href: site.phoneHref },
     { value: "Text us", label: "Quick questions & photos", href: site.smsHref },
-    { value: "Email", label: "Estimates", href: `mailto:${site.email}` },
+    { value: "Email", label: "Questions & quotes", href: `mailto:${site.email}` },
   ],
-  formHeading: "Request an estimate",
-  consent: "I agree to be contacted about my project by call, text or email.",
-  success: "Thanks — we've got it. We'll call or text you to set up a walkthrough.",
+  formHeading: "Contact us",
+  consent: "I agree to be contacted by call, text or email.",
+  success: "Thanks, we've got your message. We'll call or text you back soon.",
   error: "That didn't send. Please call or text us at " + site.phone + ".",
 };
 
@@ -255,7 +255,7 @@ export const intro = {
   before: "A family-run contractor in Nelsonville, doing the whole job ",
   mark: "all in-house",
   after: ": remodels, floors, framing, decks, gutters, electrical and plumbing, for homes and businesses across Athens County.",
-  ctaPrimary: "Get an Estimate",
+  ctaPrimary: "Contact us",
   ctaSecondary: "See the work",
   cards: [
     { label: "Flooring", text: "Old floor out, level base in, LVP down row by row.", image: { src: "/projects/floor-rebuild/03-1200.webp", alt: "Finished wood-look LVP floor across an open room" } },

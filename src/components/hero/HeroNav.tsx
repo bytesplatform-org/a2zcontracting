@@ -154,7 +154,7 @@ export default function HeroNav() {
           <svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="1.5"><path d="M5.2 2.5 3.4 2.6c-.6.1-1 .6-1 1.2.2 5.4 4.4 9.6 9.8 9.8.6 0 1.1-.4 1.2-1l.1-1.8-2.8-1.2-1.3 1.3a7 7 0 0 1-3.1-3.1l1.3-1.3z"/></svg>
           {site.phone}
         </a>
-        <NavButton variant="action" href={onHome ? estimateAnchor : `/${estimateAnchor}`}>Free estimate</NavButton>
+        <NavButton variant="action" href={onHome ? estimateAnchor : `/${estimateAnchor}`}>Contact us</NavButton>
         <NavButton
           variant="menu"
           className="relative z-[2]"

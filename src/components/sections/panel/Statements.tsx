@@ -136,7 +136,7 @@ export function Closing() {
         </h2>
         <div data-reveal className="mt-10 flex flex-wrap gap-2">
           <a href={site.phoneHref} className="btn-primary !bg-ink [&>svg]:!bg-red">Call {site.phone}<Arrow /></a>
-          <a href={estimateAnchor} className="btn-ghost">Request an estimate</a>
+          <a href={estimateAnchor} className="btn-ghost">Contact us</a>
         </div>
       </div>
     </Reveal>

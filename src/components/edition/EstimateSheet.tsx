@@ -66,7 +66,7 @@ export default function EstimateSheet() {
       open = true;
       origin = from instanceof HTMLElement ? from : null;
       const f = fromBox(), t = toBox();
-      label.textContent = (origin?.textContent || "Get a free estimate").trim();
+      label.textContent = (origin?.textContent || "Contact us").trim();
       // lay the form out at its final size from the start: no reflow mid-morph
       gsap.set(body, { width: t.width, height: t.height, opacity: 0 });
       body.scrollTop = 0;
@@ -169,7 +169,7 @@ export default function EstimateSheet() {
         <div ref={bodyRef} data-lenis-prevent className="on-bone absolute left-0 top-0 overflow-y-auto overscroll-contain p-[clamp(1.25rem,3.5vw,3rem)]">
           <div className="flex items-start justify-between gap-6">
             <div>
-              <p data-sheet-in className="ed-mono text-rebar">Free estimate · {site.address.city}, {site.address.region}</p>
+              <p data-sheet-in className="ed-mono text-rebar">Contact us · {site.address.city}, {site.address.region}</p>
               <p data-sheet-in className="mt-2 text-[0.9375rem] text-rebar">
                 Rather talk? Call or text <a href={site.phoneHref} className="whitespace-nowrap font-medium text-ink underline decoration-red underline-offset-4 hover:text-red">{site.phone}</a>
               </p>

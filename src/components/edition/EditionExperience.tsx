@@ -48,7 +48,7 @@ function TopBar() {
       </nav>
       <div className="flex items-center gap-3">
         <a href={site.phoneHref} data-probe className="hidden text-[var(--ed-fg)] hover:text-red sm:inline">{site.phone}</a>
-        <a href={estimateAnchor} data-estimate-open className="rounded-full bg-[var(--ed-btn)] px-4 py-2 font-medium text-[var(--ed-btn-fg)] transition-colors hover:bg-red-hover">Free estimate</a>
+        <a href={estimateAnchor} data-estimate-open className="rounded-full bg-[var(--ed-btn)] px-4 py-2 font-medium text-[var(--ed-btn-fg)] transition-colors hover:bg-red-hover">Contact us</a>
       </div>
     </header>
   );
@@ -160,7 +160,7 @@ function Hero({ progress }: { progress: { current: number } }) {
               </li>
             ))}
           </ol>
-          <a href={estimateAnchor} data-estimate-open className="btn-primary mt-5 w-full justify-between">Get a free estimate<Arrow /></a>
+          <a href={estimateAnchor} data-estimate-open className="btn-primary mt-5 w-full justify-between">Contact us<Arrow /></a>
         </div>
       </div>
     </section>
@@ -269,7 +269,7 @@ function Trades() {
                   <h3 id={`${chapter.id}-title`} data-trade-title className="ed-title mt-3 text-[clamp(3.4rem,8.4vw,9rem)]">{chapter.title}</h3>
                   <p className="ed-serif ed-dropcap mt-6 max-w-[22ch] text-[clamp(1.6rem,2.5vw,2.5rem)]">{chapter.statement}</p>
                   <div className="mt-7 flex flex-wrap gap-2">
-                    <a href={estimateAnchor} data-estimate-open className="btn-primary">Get an estimate<Arrow /></a>
+                    <a href={estimateAnchor} data-estimate-open className="btn-primary">Contact us<Arrow /></a>
                     {s.project && <a href="#projects" className="btn-ghost">See it built</a>}
                   </div>
                 </div>
@@ -322,6 +322,10 @@ function BuiltHere() {
             Every trade,<br /><span className="ed-serif italic text-red">one</span> crew.
           </h2>
           <p className="ed-serif mt-6 max-w-[28ch] text-[clamp(1.4rem,2vw,1.9rem)] text-bone/75">Framing, wiring, plumbing, drywall, floors, decks and gutters, drawn up and built by the same family.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={estimateAnchor} data-estimate-open className="btn-primary">Contact us<Arrow /></a>
+            <a href={site.phoneHref} className="btn-ghost">Call {site.phone}</a>
+          </div>
         </div>
         <div data-lineart className="w-full">
           <LineArtHouse caption="From the frame to the finish" />
@@ -351,7 +355,10 @@ function Projects() {
           <p className="ed-mono text-bone/55">Chapter X · Projects</p>
           <h2 id="projects-title" className="ed-title mt-5 text-[clamp(3.4rem,8vw,8.5rem)]">Work we can <span className="ed-serif italic text-red">show</span> you.</h2>
         </div>
-        <p className="ed-serif max-w-[26ch] text-[1.5rem] text-bone/70">Photographed on our own job sites around Athens County. Pick a card to open the job.</p>
+        <div className="max-w-[26ch]">
+          <p className="ed-serif text-[1.5rem] text-bone/70">Photographed on our own job sites around Athens County. Pick a card to open the job.</p>
+          <a href={estimateAnchor} data-estimate-open className="btn-primary mt-6">Start your project<Arrow /></a>
+        </div>
       </div>
       {/* Shopify's card pile: hover lifts a card, a click brings it forward */}
       <ProjectPile />
@@ -880,7 +887,7 @@ export default function EditionExperience() {
           section opens on that film */}
       <div data-film className="relative bg-coal">
         <FilmBackdrop />
-        <WordWindow word="Let's build" kicker="Next · Get a free estimate" />
+        <WordWindow word="Let's build" kicker="Next · Contact us" />
         <div data-tone="dark" className="relative -mt-[40svh] pb-[clamp(5rem,12vh,8rem)] lg:pl-[var(--ed-rail)]"><Contact /></div>
       </div>
       <div data-tone="dark" className="bg-coal lg:pl-[var(--ed-rail)]">

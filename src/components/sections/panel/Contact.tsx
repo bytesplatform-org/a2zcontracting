@@ -14,7 +14,7 @@ const FIELD_ERRORS: Record<EstimateField, string> = {
   name: "Please add your name.",
   phone: "Please add a 10-digit phone number.",
   email: "That email doesn't look right.",
-  message: "Tell us a little about the project.",
+  message: "Please write a short message.",
   consent: "Please tick the box so we can contact you.",
 };
 
@@ -24,8 +24,8 @@ const input =
   "mt-2 block w-full rounded-[var(--bp-radius)] border border-[var(--bp-hairline)] bg-paper px-4 py-3.5 text-[1rem] text-ink placeholder:text-rebar/70 focus:border-red focus:outline-none aria-[invalid=true]:border-red";
 
 /**
- * The estimate form on its own: used in the page's Let's Talk section and in
- * the estimate sheet that opens from the "Get a free estimate" buttons.
+ * The contact form on its own: used in the page's Let's Talk section and in
+ * the sheet that opens from the "Contact us" buttons.
  * idPrefix keeps error ids unique when both are in the page.
  */
 export function EstimateForm({ idPrefix = "", headingId }: { idPrefix?: string; headingId?: string }) {
@@ -97,7 +97,7 @@ export function EstimateForm({ idPrefix = "", headingId }: { idPrefix?: string; 
           <input name="town" autoComplete="street-address" className={input} />
         </label>
         <fieldset className="sm:col-span-2">
-          <legend className="text-[0.9375rem] font-medium text-ink">What do you need?</legend>
+          <legend className="text-[0.9375rem] font-medium text-ink">What's it about? <span className="font-normal text-rebar">(optional)</span></legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {estimateServiceOptions.map((title) => (
               <label key={title} className="flex cursor-pointer items-center gap-3 rounded-[var(--bp-radius)] border border-[var(--bp-hairline)] bg-paper px-3 py-3 text-[0.9375rem] text-ink has-[:checked]:border-red">
@@ -108,7 +108,7 @@ export function EstimateForm({ idPrefix = "", headingId }: { idPrefix?: string; 
           </div>
         </fieldset>
         <label className="text-[0.9375rem] font-medium text-ink sm:col-span-2">
-          Tell us about the project <span className="text-red">*</span>
+          Message <span className="text-red">*</span>
           <textarea name="message" rows={5} required aria-invalid={invalid("message")} aria-describedby={invalid("message") ? `${idPrefix}err-message` : undefined} className={`${input} resize-y`} />
           {invalid("message") && <span id={`${idPrefix}err-message`} className="mt-1 block text-[0.8125rem] text-red">{FIELD_ERRORS.message}</span>}
         </label>
@@ -126,7 +126,7 @@ export function EstimateForm({ idPrefix = "", headingId }: { idPrefix?: string; 
         </label>
         <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
           <button type="submit" disabled={status.kind === "sending"} className="btn-primary disabled:opacity-60">
-            {status.kind === "sending" ? "Sending…" : "Send request"}
+            {status.kind === "sending" ? "Sending…" : "Send message"}
           </button>
           <p role="status" aria-live="polite" className="text-[0.9375rem] text-ink">
             {status.kind === "error" && !status.fields?.length ? contact.error : ""}

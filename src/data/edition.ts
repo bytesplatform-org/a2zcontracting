@@ -46,7 +46,7 @@ export const railItems = [
   ...chapters.map((c) => ({ id: c.id, label: c.rail, numeral: c.numeral })),
   { id: "projects", label: "Projects", numeral: roman[9] },
   { id: "area", label: "Service area", numeral: roman[10] },
-  { id: "estimate", label: "Estimate", numeral: roman[11] },
+  { id: "estimate", label: "Contact", numeral: roman[11] },
 ];
 
 export const edition = {

@@ -12,7 +12,7 @@ export default function PrivacyContent() {
       </p>
 
       <h2>What We Collect</h2>
-      <p>When you request an estimate, the form asks for:</p>
+      <p>When you use the contact form, it asks for:</p>
       <ul>
         <li>Your name and phone number</li>
         <li>Your email address, if you choose to give it</li>

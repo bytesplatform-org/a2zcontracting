@@ -241,7 +241,7 @@ export default function SiteMenu({ open, onClose, onOpened, onClosed }: SiteMenu
             <div className={styles.utilityLinks}>
               <a href={site.phoneHref} tabIndex={open ? 0 : -1}><RollText text={`Call ${site.phone}`} /></a>
               <a href={site.smsHref} tabIndex={open ? 0 : -1}><RollText text="Text us" /></a>
-              <a href={onHome ? estimateAnchor : `/${estimateAnchor}`} tabIndex={open ? 0 : -1} onClick={onClose}><RollText text="Get an Estimate" /></a>
+              <a href={onHome ? estimateAnchor : `/${estimateAnchor}`} tabIndex={open ? 0 : -1} onClick={onClose}><RollText text="Contact us" /></a>
             </div>
             <div className={styles.socials}>
               <a href={site.social.facebook} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1} aria-label="A2Z Contracting on Facebook">
