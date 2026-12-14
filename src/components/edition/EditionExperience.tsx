@@ -57,7 +57,7 @@ function TopBar() {
 function Rail({ active, onTrade }: { active: string; onTrade: (index: number) => void }) {
   return (
     <aside data-ed-rail data-tone="dark" aria-label="Chapters" className="pointer-events-none fixed bottom-0 left-0 top-0 z-40 hidden w-[var(--ed-rail)] flex-col justify-between px-[clamp(1rem,2vw,1.5rem)] pb-5 pt-[4.75rem] text-[var(--ed-fg)] opacity-0 transition-opacity duration-500 lg:flex [&_a]:pointer-events-auto">
-      <a href="#top" data-probe className="ed-title text-[1.5rem] text-[var(--ed-fg)]">
+      <a href="#top" data-probe className="ed-title text-[1.85rem] text-[var(--ed-fg)]">
         {edition.titleTop}<br />{edition.titleMid[0]}<span className="ed-serif italic text-red">{edition.titleMid[1]}</span>{edition.titleMid[2]}<br />{edition.titleBottom}
       </a>
       <ol data-probe className="flex flex-col text-[var(--ed-fg)]">
@@ -67,11 +67,11 @@ function Rail({ active, onTrade }: { active: string; onTrade: (index: number) =>
               href={i < chapters.length ? "#trades" : `#${item.id}`}
               onClick={i < chapters.length ? (e) => { e.preventDefault(); onTrade(i); } : undefined}
               data-active={active === item.id}
-              className="ed-rail-link ed-title text-[1.06rem] leading-[1.06] transition-opacity duration-300 data-[active=false]:opacity-40 hover:!opacity-100"
+              className="ed-rail-link ed-title text-[1.4rem] leading-[1.12] transition-opacity duration-300 data-[active=false]:opacity-40 hover:!opacity-100"
             >
               <span>{item.label}</span>
               <span className="ed-leader" />
-              <span className="ed-num ed-serif text-[0.8rem] tracking-normal opacity-70">{item.numeral}</span>
+              <span className="ed-num ed-serif text-[0.95rem] tracking-normal opacity-70">{item.numeral}</span>
             </a>
           </li>
         ))}
