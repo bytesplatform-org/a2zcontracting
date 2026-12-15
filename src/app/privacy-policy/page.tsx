@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
-import PrivacyContent, { subtitle } from "@/components/legal/PrivacyContent";
+import PrivacyContent, { subtitle, updated } from "@/components/legal/PrivacyContent";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalPage title="Privacy Policy" subtitle={subtitle}>
+    <LegalPage title="Privacy Policy" subtitle={subtitle} updated={updated}>
       <PrivacyContent />
     </LegalPage>
   );

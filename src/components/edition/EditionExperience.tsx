@@ -8,6 +8,7 @@ import EtchCanvas from "./EtchCanvas";
 import ProjectPile from "./ProjectPile";
 import Logo from "@/components/ui/Logo";
 import EstimateSheet from "./EstimateSheet";
+import ServicesMenu from "@/components/pages/ServicesMenu";
 import { FilmBackdrop, SplitSeam, WordWindow } from "./Transitions";
 import { BlueprintLines, PropLayer } from "./HeroLayers";
 import HomeLoader from "./HomeLoader";
@@ -17,8 +18,9 @@ import Contact from "@/components/sections/panel/Contact";
 import Faq from "@/components/sections/panel/Faq";
 import { Closing, Comparison, Ticker } from "@/components/sections/panel/Statements";
 import { chapters, edition, railItems } from "@/data/edition";
+import { serviceHref } from "@/data/services";
 import { manifesto, stats } from "@/data/content";
-import { estimateAnchor, serviceArea, site } from "@/data/site";
+import { estimateAnchor, pageLinks, serviceArea, site } from "@/data/site";
 import { glideTo, isProgrammaticScroll, mountScroll } from "@/lib/animation/scroll";
 import { prefersReducedMotion } from "@/lib/animation/prefs";
 
@@ -41,10 +43,9 @@ function TopBar() {
         <span className="hidden font-normal opacity-55 sm:inline">{edition.season}</span>
       </a>
       <nav aria-label="Main" data-probe className="hidden items-center gap-8 text-[var(--ed-fg)] lg:flex">
-        <a href="#trades" className="hover:text-red">Trades</a>
-        <a href="#projects" className="hover:text-red">Projects</a>
-        <a href="#area" className="hover:text-red">Service area</a>
-        <a href="#faq" className="hover:text-red">Questions</a>
+        {pageLinks.map((link) => link.href === site.links.services
+          ? <ServicesMenu key={link.href} />
+          : <a key={link.href} href={link.href} className="hover:text-red">{link.label}</a>)}
       </nav>
       <div className="flex items-center gap-3">
         <a href={site.phoneHref} data-probe className="hidden text-[var(--ed-fg)] hover:text-red sm:inline">{site.phone}</a>
@@ -303,6 +304,7 @@ function Trades() {
                   <p className="ed-serif ed-dropcap mt-6 max-w-[22ch] text-[clamp(1.6rem,2.5vw,2.5rem)]">{chapter.statement}</p>
                   <div className="mt-7 flex flex-wrap gap-2">
                     <a href={estimateAnchor} data-estimate-open className="btn-primary">Contact us<Arrow /></a>
+                    <a href={serviceHref(s.slug)} className="btn-ghost">More on {s.label.toLowerCase()}</a>
                     {s.project && <a href="#projects" className="btn-ghost">See it built</a>}
                   </div>
                 </div>
@@ -419,10 +421,17 @@ function Footer() {
         </div>
         <a href={site.sister.href} target="_blank" rel="noopener" className="ed-serif text-[1.55rem] leading-[1.1] hover:text-red">Need mowing or snow plowing? Same family: {site.sister.name} ↗</a>
       </div>
+      <nav aria-label="Pages" className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-[0.95rem]">
+        {pageLinks.map((link) => <a key={link.href} href={link.href} className="hover:text-red">{link.label}</a>)}
+      </nav>
       <Logo variant="dark" alt="" sizes="(min-width:768px) 420px, 70vw" className="mt-14 h-auto w-[min(70vw,26rem)]" />
       <div className="mt-6 flex flex-wrap justify-between gap-3 text-[0.75rem] text-bone/55">
         <span>© 2026 {site.legalName} · Est. {site.established}. All rights reserved.</span>
-        <span>Dev. by Bytes Platform</span>
+        <span className="flex gap-5">
+          <a href={site.links.privacy} className="hover:text-bone">Privacy Policy</a>
+          <a href={site.links.terms} className="hover:text-bone">Terms &amp; Conditions</a>
+          <span>Dev. by Bytes Platform</span>
+        </span>
       </div>
       </div>
     </footer>

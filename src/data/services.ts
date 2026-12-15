@@ -206,3 +206,18 @@ export const services: Service[] = [
 ];
 
 export const serviceTitles = services.map((service) => service.title);
+
+/** Each trade's own page. */
+export const serviceHref = (slug: string) => `/services/${slug}`;
+
+/** Which gallery category holds each trade's photos (none yet for flips). */
+export const serviceGallery: Record<string, string | undefined> = {
+  remodels: "Remodels",
+  flooring: "Flooring",
+  framing: "Commercial",
+  "decks-porches": "Decks & porches",
+  gutters: "Gutters",
+  electrical: "Electrical",
+  plumbing: "Plumbing",
+  repairs: "Repairs",
+};

@@ -31,8 +31,19 @@ const PAGE_FILES = {
     ...filesIn("src/components/sections", [".tsx"]),
     ...filesIn("src/data", [".ts"]),
   ],
+  "/about": ["src/app/about/page.tsx"],
+  "/services": ["src/app/services/page.tsx", "src/data/services.ts"],
+  "/gallery": ["src/app/gallery/page.tsx", "src/data/projects.ts"],
+  "/contact": ["src/app/contact/page.tsx"],
   "/privacy-policy": ["src/app/privacy-policy/page.tsx", "src/components/legal/PrivacyContent.tsx"],
   "/terms-conditions": ["src/app/terms-conditions/page.tsx", "src/components/legal/TermsContent.tsx"],
+  // One page per trade, all from the same template and data.
+  ...Object.fromEntries(
+    [...readFileSync(join(ROOT, "src/data/services.ts"), "utf8").matchAll(/^\s{4}slug: "([^"]+)"/gm)].map(([, slug]) => [
+      `/services/${slug}`,
+      ["src/app/services/[slug]/page.tsx", "src/data/services.ts", "src/data/edition.ts", "src/data/projects.ts"],
+    ]),
+  ),
 };
 
 const hash = (text) => createHash("sha256").update(text).digest("hex").slice(0, 16);

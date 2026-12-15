@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./SiteMenu.module.css";
 import { estimateAnchor, sections, site } from "@/data/site";
-import { services } from "@/data/services";
+import { serviceHref, services } from "@/data/services";
 import CurrentLink from "@/components/ui/CurrentLink";
 
 // Numbered section anchors. Off the home page they lead back to it.
@@ -219,7 +219,7 @@ export default function SiteMenu({ open, onClose, onOpened, onClosed }: SiteMenu
                     {group.items.map((item, index) => (
                       <a
                         key={item.slug}
-                        href={onHome ? "#services" : "/#services"}
+                        href={serviceHref(item.slug)}
                         className={`${styles.link} ${styles.subLink}`}
                         tabIndex={open && active ? 0 : -1}
                         style={{ "--sub-index": index } as React.CSSProperties}

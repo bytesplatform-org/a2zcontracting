@@ -210,7 +210,7 @@ export const contact = {
     { value: "Email", label: "Questions & quotes", href: `mailto:${site.email}` },
   ],
   formHeading: "Contact us",
-  consent: "I agree to be contacted by call, text or email.",
+  consent: "I agree to be contacted about my request by call, text or email. Message and data rates may apply; reply STOP to opt out of texts.",
   success: "Thanks, we've got your message. We'll call or text you back soon.",
   error: "That didn't send. Please call or text us at " + site.phone + ".",
 };

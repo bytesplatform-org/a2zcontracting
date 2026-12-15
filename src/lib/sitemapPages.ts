@@ -1,5 +1,6 @@
 import pageDates from "@/data/pageDates.json";
-import { site } from "@/data/site";
+import { serviceHref, services } from "@/data/services";
+import { pageLinks, site } from "@/data/site";
 
 /**
  * Every page the sitemap lists, with the date its content last changed.
@@ -15,5 +16,5 @@ const page = (path: string): SitemapPage => ({
 });
 
 export function getSitemapPages(): SitemapPage[] {
-  return [page("/"), page(site.links.privacy), page(site.links.terms)];
+  return [page("/"), ...pageLinks.map((link) => page(link.href)), ...services.map((service) => page(serviceHref(service.slug))), page(site.links.privacy), page(site.links.terms)];
 }

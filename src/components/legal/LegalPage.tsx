@@ -1,146 +1,85 @@
 "use client";
 
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import HeroNav from "@/components/hero/HeroNav";
-import SiteFooter from "@/components/sections/SiteFooter";
-import CurrentLink from "@/components/ui/CurrentLink";
-import heroFoot from "@/components/ui/HeroFoot.module.css";
-import { fontsReady, prefersReducedMotion } from "@/lib/animation/prefs";
-import { jumpTo, mountScroll } from "@/lib/animation/scroll";
-import { mountFooterLift } from "@/lib/animation/footerLift";
-import styles from "./LegalPage.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PageHero, PageShell, gutter } from "@/components/pages/PageParts";
+import { site } from "@/data/site";
 
 export const legalPages = [
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms-conditions", label: "Terms & Conditions" },
+  { href: site.links.privacy, label: "Privacy Policy" },
+  { href: site.links.terms, label: "Terms & Conditions" },
 ] as const;
 
 const slugify = (text: string) => text.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-function Words({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(" ").map((word, index) => (
-        <Fragment key={index}>
-          {index > 0 && " "}
-          <span className={styles.wordSlot}><span data-word className={styles.word}>{word}</span></span>
-        </Fragment>
-      ))}
-    </>
-  );
-}
-
-/** Shared frame for the legal pages; the policy text itself is passed in untouched. */
-export default function LegalPage({ title, subtitle, children }: {
+/**
+ * Shared frame for the legal pages, in the inner pages' shell. The contents
+ * list is read from the policy's own h2s, so it can never drift from the text.
+ */
+export default function LegalPage({ title, subtitle, updated, children }: {
   title: string;
   subtitle: string;
+  updated: string;
   children: ReactNode;
 }) {
-  const root = useRef<HTMLDivElement>(null);
   const prose = useRef<HTMLDivElement>(null);
   const [sections, setSections] = useState<{ id: string; text: string }[]>([]);
   const [active, setActive] = useState("");
 
-  useEffect(() => mountScroll({ smooth: !prefersReducedMotion() }), []);
-
-  // The contents list is read from the policy's own headings, so it can never drift from the text.
-  useLayoutEffect(() => {
+  useEffect(() => {
     const headings = Array.from(prose.current?.querySelectorAll("h2") ?? []);
-    const found = headings.map((heading) => {
-      heading.id ||= slugify(heading.textContent ?? "");
-      return { id: heading.id, text: heading.textContent ?? "" };
-    });
-    setSections(found);
+    headings.forEach((heading) => { heading.id ||= slugify(heading.textContent ?? ""); });
+    setSections(headings.map((heading) => ({ id: heading.id, text: heading.textContent ?? "" })));
+    // the heading nearest the top of the screen is the current one
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); }),
+      { rootMargin: "-120px 0px -70% 0px" },
+    );
+    headings.forEach((heading) => observer.observe(heading));
+    return () => observer.disconnect();
   }, []);
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const releaseFooter = mountFooterLift(el);
-    const context = gsap.context(() => {
-      el.querySelectorAll<HTMLElement>("[data-legal-body] h2").forEach((heading) => {
-        ScrollTrigger.create({
-          trigger: heading,
-          start: "top 160px",
-          onEnter: () => setActive(heading.id),
-          onEnterBack: () => setActive(heading.id),
-        });
-      });
-      if (prefersReducedMotion()) return;
-      gsap.timeline({ delay: 0.1 })
-        .from("[data-hero-title] [data-word]", { yPercent: 115, duration: 1.3, stagger: 0.08, ease: "expo.out" })
-        .from("[data-hero-fade]", { y: 24, opacity: 0, duration: 1, stagger: 0.08, ease: "expo.out" }, 0.35);
-    }, el);
-    let cancelled = false;
-    void fontsReady().then(() => { if (!cancelled) ScrollTrigger.refresh(); });
-    return () => {
-      cancelled = true;
-      context.revert();
-      releaseFooter();
-    };
-  }, [sections]);
-
-  // Land headings below the fixed nav rather than under it. Handled here so the
-  // site-wide anchor router (offset 0) never sees the click.
-  const goTo = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    event.preventDefault();
-    jumpTo(target.getBoundingClientRect().top + window.scrollY - 128);
-    setActive(id);
-    history.replaceState(null, "", `#${id}`);
-  };
 
   return (
-    <>
-      <div ref={root} className={styles.page}>
-        <HeroNav />
-
-        <section id="top" className={styles.hero}>
-          <p data-hero-fade className={styles.label}>Legal</p>
-          <h1 data-hero-title className={styles.heroTitle}><Words text={title} /></h1>
-          <div className={heroFoot.foot}>
-            <p data-hero-fade className={styles.heroIntro}>{subtitle}</p>
-          </div>
-        </section>
-
-        <div className={styles.layout}>
-          <aside className={styles.aside}>
-            <div className={styles.asideSticky}>
-              {sections.length > 0 && (
-                <nav aria-label="On this page">
-                  <p className={styles.label}>On this page</p>
-                  <ol className={styles.toc}>
-                    {sections.map((section) => (
-                      <li key={section.id}>
-                        <a href={`#${section.id}`} data-active={active === section.id} onClick={(event) => goTo(event, section.id)}>
-                          {section.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              )}
-              <nav aria-label="Legal pages" className={styles.siblings}>
-                <p className={styles.label}>Policies</p>
-                {legalPages.map((page) => (
-                  <CurrentLink key={page.href} href={page.href}>{page.label}</CurrentLink>
+    <PageShell>
+      <PageHero eyebrow={`Legal · Last updated ${updated}`} title={title} lede={subtitle} />
+      <div className={`${gutter} grid gap-12 border-t border-bone/12 pb-[clamp(5rem,12vh,8rem)] pt-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-[clamp(3rem,6vw,7rem)]`}>
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          {sections.length > 0 && (
+            <nav aria-label="On this page">
+              <p className="ed-mono text-bone/50">On this page</p>
+              <ol className="mt-4 flex flex-col gap-1.5 text-[0.95rem]">
+                {sections.map((section, i) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      onClick={() => setActive(section.id)}
+                      aria-current={active === section.id ? "true" : undefined}
+                      className="flex gap-3 text-bone/60 transition-colors hover:text-bone aria-[current=true]:text-bone"
+                    >
+                      <span className="ed-serif w-6 shrink-0 italic text-red">{String(i + 1).padStart(2, "0")}</span>
+                      {section.text}
+                    </a>
+                  </li>
                 ))}
-              </nav>
-            </div>
-          </aside>
-
-          <div ref={prose} data-legal-body className={styles.prose}>
-            {children}
-          </div>
+              </ol>
+            </nav>
+          )}
+          <nav aria-label="Legal pages" className="mt-10">
+            <p className="ed-mono text-bone/50">Policies</p>
+            <ul className="mt-4 flex flex-col gap-1.5 text-[0.95rem]">
+              {legalPages.map((page) => (
+                <li key={page.href}><a href={page.href} className="text-bone/60 hover:text-bone">{page.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+        <div
+          ref={prose}
+          className="legal-prose max-w-[44rem] text-[1.05rem] leading-[1.7] text-bone/80 [&_a]:text-bone [&_a]:underline [&_a]:decoration-red [&_a]:underline-offset-4 [&_h2]:mb-4 [&_h2]:mt-14 [&_h2]:scroll-mt-28 [&_h2]:text-[clamp(1.8rem,2.6vw,2.6rem)] [&_h2]:text-bone [&_h2:first-of-type]:mt-10 [&_li]:mt-1.5 [&_p]:mt-4 [&_strong]:text-bone [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:marker:text-red"
+        >
+          {children}
         </div>
       </div>
-
-      <SiteFooter home={false} />
-    </>
+    </PageShell>
   );
 }

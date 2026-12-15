@@ -158,6 +158,9 @@ export type GalleryItem = Shot & { category: string; title: string };
 
 const g = (s: Shot, category: string, title: string): GalleryItem => ({ ...s, category, title });
 
+/** A gallery category as a URL hash, e.g. "Decks & porches" → "decks-and-porches". */
+export const categorySlug = (category: string) => category.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 /** Every job photo, in gallery order. */
 export const gallery: GalleryItem[] = [
   ...projects.flatMap((project) => project.shots.map((s) => g(s, project.category, project.name))),
@@ -173,6 +176,9 @@ export const gallery: GalleryItem[] = [
   g(shot("/services/electrical", 1800, 2400,
     "New electrical service mast and meter base mounted on a pole beside a wooded road",
     "Service mast and meter base"), "Electrical", "Service mast and meter"),
+  g(shot("/services/plumbing", 1800, 2400,
+    "Crew member on a mini skid steer digging a trench along the side of a house",
+    "Trench along the house"), "Plumbing", "Trench along the house"),
   g(shot("/gallery/windows-01", 1800, 2400,
     "Pair of new white double-hung windows trimmed out in a grey-walled room",
     "Window pair, trimmed out"), "Repairs", "Window pair, trimmed out"),

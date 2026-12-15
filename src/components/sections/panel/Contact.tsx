@@ -120,7 +120,8 @@ export function EstimateForm({ idPrefix = "", headingId }: { idPrefix?: string; 
         <label className="flex items-start gap-3 text-[0.9375rem] text-ink sm:col-span-2">
           <input type="checkbox" name="consent" value="yes" required aria-invalid={invalid("consent")} aria-describedby={invalid("consent") ? `${idPrefix}err-consent` : undefined} className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-red)]" />
           <span>
-            {contact.consent}
+            {contact.consent}{" "}
+            <span className="text-rebar">See our <a href={site.links.terms} className="underline underline-offset-2">Terms</a> and <a href={site.links.privacy} className="underline underline-offset-2">Privacy Policy</a>.</span>
             {invalid("consent") && <span id={`${idPrefix}err-consent`} className="mt-1 block text-[0.8125rem] text-red">{FIELD_ERRORS.consent}</span>}
           </span>
         </label>
