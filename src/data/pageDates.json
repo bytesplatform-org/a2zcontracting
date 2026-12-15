@@ -1,14 +1,66 @@
 {
   "/": {
     "lastmod": "2026-12-15",
-    "hash": "e0bfb62b0ba80547"
+    "hash": "f367224d6c98497e"
+  },
+  "/about": {
+    "lastmod": "2026-12-15",
+    "hash": "7b35cb938c66cc3c"
+  },
+  "/services": {
+    "lastmod": "2026-12-15",
+    "hash": "388281603bccfac2"
+  },
+  "/gallery": {
+    "lastmod": "2026-12-15",
+    "hash": "6989437bb8795111"
+  },
+  "/contact": {
+    "lastmod": "2026-12-15",
+    "hash": "d4b23cc6fe62b284"
   },
   "/privacy-policy": {
     "lastmod": "2026-12-15",
-    "hash": "fc243d249e356acf"
+    "hash": "b5b18f4458eee964"
   },
   "/terms-conditions": {
-    "lastmod": "2026-12-12",
-    "hash": "5190790fe11803ac"
+    "lastmod": "2026-12-15",
+    "hash": "7fe1136cea6d6b10"
+  },
+  "/services/remodels": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/flooring": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/framing": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/decks-porches": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/gutters": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/electrical": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/plumbing": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/repairs": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
+  },
+  "/services/flips": {
+    "lastmod": "2026-12-15",
+    "hash": "82f540379e13bcd1"
   }
 }

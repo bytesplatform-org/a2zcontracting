@@ -4,30 +4,30 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { INTRO_WEBGL_MAX_WAIT_MS, shouldWaitForIntro, waitForIntroWebGLReady, setIntroLoaderWaiting, markIntroWebGLTimeout } from "@/lib/introWebGLReadiness";
+import Logo from "@/components/ui/Logo";
+import { site } from "@/data/site";
 import styles from "./RouteTransition.module.css";
 
 /**
- * Site loader and page transition, after Lusion's: "A2Z." sits on coal
- * while the page loads, then the word becomes a window onto the page and the
- * camera flies into its full stop until the page fills the screen. Leaving a
- * page plays the same flight in reverse, back out to the word, and the next
- * page (a full load) picks up from that exact frame.
+ * Site loader and page transition: a wall of lap siding. Leaving a page, the
+ * boards are hung from the bottom course up, each sliding in from alternating
+ * sides with a red leading edge, and the logo mark settles onto the middle
+ * board. The next page (a full load) opens on that same wall, then the boards
+ * come down from the top, the way they went up in reverse.
  */
 
-/** The loader's word (the brand's short mark; TODO(client): logo). */
-const WORD = "A2Z";
-/** Lusion's pace: about half a second each way, with a short beat between. */
-const REVEAL_MS = 1100;
-const EXIT_MS = 900;
-/**
- * Lusion-style pacing. Opening lingers on the word and then rushes through
- * the dot; closing is its exact time-reversal, rushing out and settling slowly
- * onto the word. (Zoom is already log-scaled in draw(), so this curve sets
- * how the dive itself feels over time.)
- */
-const OPEN_EASE = (t: number) => t ** 2.2;
-const CLOSE_EASE = (t: number) => 1 - (1 - t) ** 2.2;
-/** The word always holds on screen for at least this beat. */
+const BOARDS = 7;
+/** Each board's own slide, and the beat between one board and the next. */
+const BOARD_MS = 640;
+const STAGGER_MS = 62;
+/** The mark lifts off first; the top board starts moving just after. */
+const MARK_MS = 300;
+const BOARDS_AFTER_MS = 170;
+/** The whole opening, start to finish. Leaving runs the same in reverse. */
+const TOTAL_MS = BOARDS_AFTER_MS + (BOARDS - 1) * STAGGER_MS + BOARD_MS;
+/** Hanging the siding (leaving) runs a little quicker than taking it down. */
+const EXIT_SPEED = 1.2;
+/** The wall always holds on screen for at least this beat. */
 const HOLD_MS = 350;
 /** The counter only appears when loading is actually taking this long. */
 const COUNTER_AFTER_MS = 500;
@@ -37,7 +37,6 @@ const TRANSITION_KEY = "bp:page-transition";
 const COUNT_MS = 900;
 /** Give up waiting on slow assets; the page is usable well before this. */
 const MAX_LOAD_MS = 6000;
-const TILT = 9 * (Math.PI / 180);
 const SCROLL_KEYS = new Set([" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"]);
 
 const reducedMotion = () =>
@@ -58,8 +57,8 @@ function playIntros() {
 }
 /**
  * html[data-site-transition] is present while the overlay is up (loading,
- * revealing, or flying out to another page), so pointer effects such as the
- * home page's trail can stand down until the page is actually in view.
+ * revealing, or hanging the boards for another page), so pointer effects such
+ * as the home page's trail can stand down until the page is actually in view.
  */
 function markTransition(active: boolean) {
   document.documentElement.toggleAttribute("data-site-transition", active);
@@ -78,44 +77,28 @@ if (typeof window !== "undefined" && !reducedMotion()) {
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const smooth = (t: number) => t * t * (3 - 2 * t);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
-
-type Geometry = {
-  font: string;
-  spacing: string;
-  x: number;
-  baseline: number;
-  /** The full stop, drawn as a true circle (the camera's way in). */
-  dot: { x: number; y: number; r: number };
-  /** The dot's centre: the point the camera flies into. */
-  target: { x: number; y: number };
-  /** Zoom at which the dot alone covers the whole viewport. */
-  maxZoom: number;
-};
+const easeIn = (t: number) => t ** 2;
+/** Quick through the middle, soft at both ends: a board pushed into place. */
+const easeInOut = (t: number) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
 
 export default function RouteTransition() {
   const pathname = usePathname();
   const overlayRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const wordRef = useRef<HTMLSpanElement>(null);
-  const baselineRef = useRef<HTMLElement>(null);
-  const dotRef = useRef<HTMLElement>(null);
+  const boardsRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const overlay = overlayRef.current;
-    const canvas = canvasRef.current;
-    const word = wordRef.current;
-    const probe = baselineRef.current;
-    const dot = dotRef.current;
+    const boardWrap = boardsRef.current;
+    const mark = markRef.current;
     const counter = counterRef.current;
-    const ctx = canvas?.getContext("2d");
     const reduced = reducedMotion();
     overlay?.setAttribute("data-live", "");
     // The home page has its own loader (the house outline, HomeLoader).
     const ownLoader = window.location.pathname === "/";
-    if (!overlay || !canvas || !word || !probe || !dot || !counter || !ctx || reduced || ownLoader) {
+    if (!overlay || !boardWrap || !mark || !counter || reduced || ownLoader) {
       playIntros();
       if (overlay) overlay.dataset.state = "open";
       markTransition(false);
@@ -123,20 +106,13 @@ export default function RouteTransition() {
     }
 
     holdIntros();
-    const hasLetterSpacing = "letterSpacing" in ctx;
-    // Without canvas tracking, track the HTML word the same (none) so the
-    // hand-off between the two stays pixel-exact.
-    if (!hasLetterSpacing) word.style.letterSpacing = "0";
+    const boards = Array.from(boardWrap.children) as HTMLElement[];
 
     let disposed = false;
     let cancelLoadWait = () => {};
     let frame = 0;
-    let width = 1;
-    let height = 1;
-    let dpr = 1;
-    let geometry: Geometry | null = null;
-    /** 0 = the word on coal, 1 = fully inside the dot (page visible). */
-    let depth = 0;
+    /** Where the opening stands, in ms: 0 = the wall is up, TOTAL_MS = page open. */
+    let time = 0;
     let navigating = false;
     let unlockInput: (() => void) | null = null;
     /** Whether the counter came in during this load (it usually doesn't). */
@@ -148,96 +124,29 @@ export default function RouteTransition() {
     };
     const setCounter = (value: number) => { counter.textContent = `${String(Math.round(value * 100)).padStart(3, "0")}%`; };
 
-    /** Reads the HTML word's exact position so the canvas draws it in place. */
-    function measure(): Geometry {
-      const style = getComputedStyle(word!);
-      const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      const spacing = hasLetterSpacing ? style.letterSpacing : "0px";
-      const x = word!.getBoundingClientRect().left;
-      const baseline = probe!.getBoundingClientRect().bottom;
-      const box = dot!.getBoundingClientRect();
-      const radius = Math.max(1, box.width / 2);
-      return {
-        font,
-        spacing,
-        x,
-        baseline,
-        dot: { x: box.left + radius, y: box.top + box.height / 2, r: radius },
-        target: { x: box.left + radius, y: box.top + box.height / 2 },
-        // The camera ends centred on the dot, so its disc has to reach the corners.
-        maxZoom: (Math.hypot(width, height) / 2 / radius) * 1.08,
-      };
+    /** One frame of the opening timeline (leaving plays it backwards). */
+    function paint(at: number) {
+      const lift = easeIn(clamp01(at / MARK_MS));
+      mark!.style.opacity = String(1 - lift);
+      mark!.style.transform = `translate3d(0, ${-1.25 * lift}rem, 0) scale(${1 - 0.04 * lift})`;
+      if (counterShown) counter!.style.opacity = String(1 - lift);
+      boards.forEach((board, i) => {
+        // Down from the top course when opening; so, hung bottom-up when leaving.
+        const p = easeInOut(clamp01((at - BOARDS_AFTER_MS - i * STAGGER_MS) / BOARD_MS));
+        const side = i % 2 === 0 ? -1 : 1;
+        board.style.transform = p > 0 ? `translate3d(${side * p * 102}%, 0, 0)` : "";
+      });
     }
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas!.width = Math.round(width * dpr);
-      canvas!.height = Math.round(height * dpr);
-      if (overlay!.dataset.state !== "open") geometry = measure();
-      if (overlay!.dataset.state === "flight") draw(depth);
-    }
-
-    /** One frame of the flight: coal, with the word cut out as a window. */
-    function draw(amount: number) {
-      if (!geometry) return;
-      const { font, spacing, x, baseline, dot: d, target, maxZoom } = geometry;
-      // Log-space zoom: a slow push at first, then a rush into the dot.
-      const zoom = maxZoom ** (amount ** 2.3);
-      const tilt = TILT * smooth(amount);
-      // The dot drifts to the middle of the screen as the camera closes in.
-      const drift = smooth(clamp01(amount / 0.8));
-      const sx = target.x + (width / 2 - target.x) * drift;
-      const sy = target.y + (height / 2 - target.y) * drift;
-      // Bone letters first, then the page shows through them.
-      // The cutout itself fills with bone, not the page: none while the
-      // window still covers the screen, then gradually solid as it shrinks
-      // back into the word (and, opening, clearing as it grows).
-      const wash = 1 - smooth(clamp01((amount - 0.2) / 0.6));
-
-      const word = () => {
-        ctx!.fillText(WORD, x, baseline);
-        ctx!.beginPath();
-        ctx!.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx!.fill();
-      };
-
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx!.clearRect(0, 0, width, height);
-      ctx!.globalCompositeOperation = "source-over";
-      ctx!.globalAlpha = 1;
-      // --color-coal, read from CSS (not src/lib/theme, which would pull three
-      // into the root layout's bundle).
-      ctx!.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--color-coal").trim() || "black";
-      ctx!.fillRect(0, 0, width, height);
-
-      ctx!.translate(sx, sy);
-      ctx!.rotate(tilt);
-      ctx!.scale(zoom, zoom);
-      ctx!.translate(-target.x, -target.y);
-      ctx!.font = font;
-      if (hasLetterSpacing) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = spacing;
-      ctx!.textBaseline = "alphabetic";
-      ctx!.globalCompositeOperation = "destination-out";
-      word();
-      if (wash > 0) {
-        ctx!.globalCompositeOperation = "source-over";
-        ctx!.globalAlpha = wash;
-        ctx!.fillStyle = getComputedStyle(overlay!).color;
-        word();
-      }
-    }
-
-    function fly(from: number, to: number, duration: number, ease: (t: number) => number, onFrame: (t: number) => void, done: () => void) {
+    function play(to: number, duration: number, done: () => void) {
       cancelAnimationFrame(frame);
+      const from = time;
       const start = performance.now();
       const tick = (now: number) => {
         if (disposed) return;
-        const t = clamp01((now - start) / duration);
-        depth = from + (to - from) * ease(t);
-        draw(depth);
-        onFrame(t);
+        const t = duration > 0 ? clamp01((now - start) / duration) : 1;
+        time = from + (to - from) * t;
+        paint(time);
         if (t < 1) frame = requestAnimationFrame(tick);
         else done();
       };
@@ -262,13 +171,9 @@ export default function RouteTransition() {
     }
 
     function reveal() {
-      setState("cover");
-      geometry = measure();
+      paint(time);
       setState("flight");
-      draw(0);
-      fly(0, 1, REVEAL_MS, OPEN_EASE, (t) => {
-        if (counterShown) counter!.style.opacity = String(1 - clamp01(t / 0.2));
-      }, () => {
+      play(TOTAL_MS, TOTAL_MS - time, () => {
         setState("open");
         counterShown = false;
         counter!.style.opacity = "0";
@@ -282,7 +187,7 @@ export default function RouteTransition() {
     /**
      * A fresh visit or refresh counts 000 → 100 over at least COUNT_MS (and
      * for as long as the page is really loading). Arriving through a page
-     * transition just holds the word for a beat, and only brings the counter
+     * transition just holds the wall for a beat, and only brings the counter
      * in if the page is genuinely still loading after COUNTER_AFTER_MS.
      */
     function load(full: boolean) {
@@ -347,21 +252,20 @@ export default function RouteTransition() {
       frame = requestAnimationFrame(tick);
     }
 
-    /** Flies back out to the word, then loads the next page under it. */
+    /** Hangs the boards back up, then loads the next page behind them. */
     function leave(href: string) {
       navigating = true;
       // Tells the next page it was reached by a transition, not a refresh.
       try { sessionStorage.setItem(TRANSITION_KEY, "1"); } catch {}
       unlockInput?.();
       unlockInput = lockInput();
-      // Measure with the overlay laid out: while "open" it is display: none.
-      setState("cover");
-      geometry = measure();
       counterShown = false;
       counter!.style.opacity = "0";
+      // From a fully open page the boards start off screen.
+      if (overlay!.dataset.state === "open") time = TOTAL_MS;
+      paint(time);
       setState("flight");
-      const from = depth > 0 ? depth : 1;
-      fly(from, 0, EXIT_MS * from, CLOSE_EASE, () => {}, () => {
+      play(0, time / EXIT_SPEED, () => {
         setState("cover");
         window.location.assign(href);
       });
@@ -385,26 +289,24 @@ export default function RouteTransition() {
       if (!request.handled) request.complete();
     }
 
-    // Back/forward cache restores the page as we left it: on the word.
+    // Back/forward cache restores the page as we left it: behind the wall.
     function onPageShow(event: PageTransitionEvent) {
       if (!event.persisted) return;
       navigating = false;
-      depth = 0;
-      setCounter(1);
+      time = 0;
+      counterShown = false;
+      counter!.style.opacity = "0";
       holdIntros();
       reveal();
     }
 
-    width = window.innerWidth;
-    height = window.innerHeight;
-    resize();
     let arrived = false;
     try {
       arrived = sessionStorage.getItem(TRANSITION_KEY) === "1";
       sessionStorage.removeItem(TRANSITION_KEY);
     } catch {}
+    paint(0);
     load(!arrived);
-    window.addEventListener("resize", resize);
     window.addEventListener("pageshow", onPageShow);
     document.addEventListener("click", onClick, true);
     return () => {
@@ -415,25 +317,28 @@ export default function RouteTransition() {
       unlockInput?.();
       // Intros stay held: in development React remounts this straight away,
       // and the remount (not this cleanup) decides when they play.
-      window.removeEventListener("resize", resize);
       window.removeEventListener("pageshow", onPageShow);
       document.removeEventListener("click", onClick, true);
     };
   }, []);
 
-  // The home page brings its own loader (HomeLoader): no "A2Z." cover there.
+  // The home page brings its own loader (HomeLoader): no siding wall there.
   if (pathname === "/") return null;
   return (
     <div ref={overlayRef} className={styles.overlay} data-state="cover" aria-hidden="true">
-      <canvas ref={canvasRef} className={styles.canvas} />
-      <div className={styles.word}>
-        {/* One line box, so the probe shares the word's baseline. */}
-        <span>
-          <span ref={wordRef}>{WORD}</span>
-          {/* The full stop is drawn as a true circle. */}
-          <i ref={dotRef} className={styles.dot} />
-          <i ref={baselineRef} className={styles.baseline} />
-        </span>
+      <div ref={boardsRef} className={styles.boards}>
+        {Array.from({ length: BOARDS }, (_, i) => (
+          <div
+            key={i}
+            className={styles.board}
+            data-side={i % 2 === 0 ? "left" : "right"}
+            style={{ top: `${(i * 100) / BOARDS}%`, height: `calc(${100 / BOARDS}% + 1px)` }}
+          />
+        ))}
+      </div>
+      <div ref={markRef} className={styles.mark}>
+        <Logo variant="mark" alt="" priority sizes="320px" className={styles.logo} />
+        <span className={styles.caption}>Est. {site.established} · {site.address.city}, {site.address.region}</span>
       </div>
       <span ref={counterRef} className={styles.counter}>000%</span>
     </div>
