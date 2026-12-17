@@ -67,7 +67,7 @@ export const edition = {
   titleTop: "The",
   titleMid: ["A", "2", "Z"],
   titleBottom: "Edition",
-  lede: [`One family crew. ${TradeCount} trades, in-house.`, "Homes and businesses across Athens County."],
+  lede: [`One family crew. ${TradeCount} trades, in-house.`, "Homes and businesses across Southeast Ohio."],
   heroPhoto: {
     src: "/projects/covered-porch/01.webp",
     alt: "Covered front porch with cedar timber posts and an open gable roof on a white metal-sided house",

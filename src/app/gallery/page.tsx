@@ -4,7 +4,7 @@ import { CtaBand, PageHero, PageShell, gutter } from "@/components/pages/PagePar
 import { gallery } from "@/data/projects";
 import { site } from "@/data/site";
 
-const description = `Photos from ${site.name}'s own job sites around ${site.address.city} and Athens County: floors, build-outs, porches, roofs, kitchens, bathrooms, gutters, electrical, plumbing, HVAC and repairs.`;
+const description = `Photos from ${site.name}'s own job sites around ${site.address.city} and Southeast Ohio: floors, build-outs, porches, roofs, kitchens, bathrooms, gutters, electrical, plumbing, HVAC and repairs.`;
 
 export const metadata: Metadata = {
   title: "Gallery",

@@ -4,7 +4,7 @@ import { CtaBand, PageHero, PageShell, SectionHead, gutter } from "@/components/
 import { services } from "@/data/services";
 import { serviceArea, site } from "@/data/site";
 
-const description = `${site.legalName} is a family-run contractor in ${site.address.city}, Ohio, established in ${site.established}. Kitchen and bathroom remodels, flooring, framing, decks, gutters, electrical, plumbing, HVAC, repairs, junk removal and whole-house remodels for homes and businesses across Athens County.`;
+const description = `${site.legalName} is a family-run contractor in ${site.address.city}, Ohio, established in ${site.established}. Kitchen and bathroom remodels, flooring, framing, decks, gutters, electrical, plumbing, HVAC, repairs, junk removal and whole-house remodels for homes and businesses across Southeast Ohio.`;
 
 export const metadata: Metadata = {
   title: "About",
@@ -45,7 +45,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow={`About A2Z Contracting · Est. ${site.established}`}
         title={<>Family-run,<br /><span className="ed-serif italic text-red">Nelsonville</span> built.</>}
-        lede={`A family-run contractor based in ${site.address.city}, Ohio. Since ${site.established} we have been remodeling, framing, flooring and fixing homes and businesses across Athens County.`}
+        lede={`A family-run contractor based in ${site.address.city}, Ohio. Since ${site.established} we have been remodeling, framing, flooring and fixing homes and businesses across Southeast Ohio.`}
         image={{ src: "/brand/truck.webp", alt: "A2Z Contracting truck with a ladder rack, towing an equipment trailer on a residential street" }}
       />
 
@@ -103,7 +103,7 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHead id="area-title" eyebrow="Where we work" title={<>Based in {site.address.city}.</>} />
-            <p className="ed-serif mt-6 max-w-[32ch] text-[1.6rem] text-bone/75">Home base is {site.address.street}. We work across Athens County and the towns around it.</p>
+            <p className="ed-serif mt-6 max-w-[32ch] text-[1.6rem] text-bone/75">Home base is {site.address.street}. We work across Southeast Ohio and the towns around it.</p>
             <ul className="mt-10 flex flex-wrap gap-2">
               {serviceArea.map((t) => (
                 <li key={t.town} className="rounded-full border border-bone/20 px-4 py-2 text-[0.95rem]">{t.town}</li>

@@ -21,7 +21,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow={`Services · ${site.address.city}, Ohio`}
         title={<>{TradeCount} trades.<br /><span className="ed-serif italic text-red">One</span> call.</>}
-        lede="From the frame to the finish, for homes, businesses and investors across Athens County."
+        lede="From the frame to the finish, for homes, businesses and investors across Southeast Ohio."
       >
         {/* the index: one chip per trade, each jumps to its section */}
         <nav aria-label="Services on this page" className="mt-10 flex flex-wrap gap-2">

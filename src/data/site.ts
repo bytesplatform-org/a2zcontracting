@@ -19,7 +19,7 @@ export const site = {
     map: "https://www.google.com/maps/search/?api=1&query=556+Verity+Street,+Nelsonville,+OH+45764",
     embed: "https://www.google.com/maps?q=556+Verity+Street,+Nelsonville,+OH+45764&output=embed",
   },
-  region: "Nelsonville & Athens County",
+  region: "Nelsonville & Southeast Ohio",
   established: 2021,
   social: { facebook: "https://www.facebook.com/people/A2Z-Contracting/61594362115130/" },
   sister: { name: "A2Z Mowing & Plowing", href: "https://a2zmowingandplowingoh.vercel.app/" },

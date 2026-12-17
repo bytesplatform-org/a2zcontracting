@@ -226,7 +226,7 @@ function Dome() {
         </svg>
         </div>
         <span aria-hidden className="mt-2 h-24 w-px bg-ink/30" />
-        <p className="ed-mono mt-6 text-ink/60">Nelsonville · Athens County</p>
+        <p className="ed-mono mt-6 text-ink/60">Nelsonville · Southeast Ohio</p>
         <h2 id="dome-title" className="ed-title mt-8 max-w-[14ch] text-center text-[clamp(3rem,8vw,8.5rem)] uppercase">
           <span className="block overflow-hidden"><span data-dome-line className="block">One crew.</span></span>
           <span className="block overflow-hidden"><span data-dome-line className="block text-red">Every trade.</span></span>
@@ -378,7 +378,7 @@ function Projects() {
           <h2 id="projects-title" className="ed-title mt-5 text-[clamp(3.4rem,8vw,8.5rem)]">Work we can <span className="ed-serif italic text-red">show</span> you.</h2>
         </div>
         <div className="max-w-[26ch]">
-          <p className="ed-serif text-[1.5rem] text-bone/70">Photographed on our own job sites around Athens County. Pick a card to open the job.</p>
+          <p className="ed-serif text-[1.5rem] text-bone/70">Photographed on our own job sites around Southeast Ohio. Pick a card to open the job.</p>
           <a href={estimateAnchor} data-estimate-open className="btn-primary mt-6">Start your project<Arrow /></a>
         </div>
       </div>

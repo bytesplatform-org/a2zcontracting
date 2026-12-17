@@ -9,7 +9,7 @@ export const hero = {
   lines: ["Built right,", "in-house,", "for your"],
   rotating: ["kitchen", "floors", "deck", "storefront", "gutters", "flip"],
   descriptor:
-    "Family-run contractor for homes and businesses across Nelsonville and Athens County: remodels, flooring, framing, decks, gutters, electrical, plumbing and HVAC, one crew.",
+    "Family-run contractor for homes and businesses across Nelsonville and Southeast Ohio: remodels, flooring, framing, decks, gutters, electrical, plumbing and HVAC, one crew.",
   tagline: ["Bold work.", "Clean finish."],
   ctaEstimate: "Contact us",
   ctaWork: "See the Work",
@@ -196,7 +196,7 @@ export const crew = {
 
 export const area = {
   eyebrow: "09 — Service Area",
-  heading: "Based in Nelsonville. Building across Athens County.",
+  heading: "Based in Nelsonville. Building across Southeast Ohio.",
   towns: serviceArea,
   directions: "Get directions",
 };
@@ -223,7 +223,7 @@ export const faq = {
   items: [
     { q: "What do you do in-house?", a: `All ${tradeCount} trades: ${serviceList}. One family-run crew does the work, so you're not paying a markup on every trade.` },
     { q: "Do you work on homes and businesses?", a: "Both. Remodels, floors, decks and gutters for homeowners; framing, build-outs, storefronts and repairs for businesses; flips for investors." },
-    { q: "Which towns do you serve?", a: `${serviceArea.map(({ town }) => town).join(", ")}, and around Athens County. Not sure if you're in range? Call or text.` },
+    { q: "Which towns do you serve?", a: `${serviceArea.map(({ town }) => town).join(", ")}, and around Southeast Ohio. Not sure if you're in range? Call or text.` },
     { q: "How do quotes work?", a: "We walk the job first, then quote it. You get a written quote with the trades involved and a schedule." },
     { q: "How long will my project take?", a: "It depends on scope — you get a schedule with the quote." },
     { q: "What kind of gutters do you install?", a: "5-inch seamless gutters, formed on site to the length of the run. We also do the downpipes and drainage." },
@@ -256,7 +256,7 @@ export const manifesto = {
 export const intro = {
   before: "A family-run contractor in Nelsonville, doing the whole job ",
   mark: "all in-house",
-  after: ": remodels, floors, framing, decks, gutters, electrical, plumbing and HVAC, for homes and businesses across Athens County.",
+  after: ": remodels, floors, framing, decks, gutters, electrical, plumbing and HVAC, for homes and businesses across Southeast Ohio.",
   ctaPrimary: "Contact us",
   ctaSecondary: "See the work",
   cards: [
@@ -285,7 +285,7 @@ export const comparison = {
 
 /** Canal Street closing call to action. */
 export const closing = {
-  kicker: "Nelsonville & Athens County",
+  kicker: "Nelsonville & Southeast Ohio",
   lines: ["Your project", "starts with", "[one call]."],
 };
 
