@@ -1,18 +1,19 @@
-"use server";
-
 /**
- * The site's one form hook. Every estimate/contact form posts here.
+ * The site's one form hook. Every contact form sends through here.
  *
- * Delivery: POSTs the validated request as JSON to ESTIMATE_WEBHOOK_URL
- * (server-only env var, never shipped to the browser).
- * TODO(client): which CRM / inbox should estimate requests land in? Set
- * ESTIMATE_WEBHOOK_URL to that endpoint. Until it is set, development returns
- * success (stub) and production reports "unavailable" so the UI points people
- * to Call / Text instead of silently dropping a lead.
+ * Delivery: Web3Forms (https://web3forms.com). The browser posts the request
+ * straight to their API, which emails it to the inbox the access key was
+ * created for. The access key is public by design (it only lets someone send
+ * to that one inbox), so it lives in the code; the free plan only accepts
+ * submissions from a browser, which is why this isn't a server action.
  */
 
 import { emailPattern, phonePattern } from "@/lib/formPatterns";
 import { serviceTitles } from "@/data/services";
+import { site } from "@/data/site";
+
+const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "abf05b30-351b-428c-8414-3c4b80176a74";
 
 export type EstimateRequest = {
   name: string;
@@ -34,7 +35,7 @@ export type EstimateField = "name" | "phone" | "email" | "message" | "consent";
 export type EstimateResult =
   | { ok: true }
   | { ok: false; error: "invalid"; fields: EstimateField[] }
-  | { ok: false; error: "unavailable" | "failed" };
+  | { ok: false; error: "failed" };
 
 const LIMITS = { name: 120, phone: 40, email: 200, town: 200, message: 4000 } as const;
 
@@ -62,26 +63,25 @@ export async function submitEstimate(input: EstimateRequest): Promise<EstimateRe
   if (input?.consent !== true) fields.push("consent");
   if (fields.length) return { ok: false, error: "invalid", fields };
 
-  const endpoint = process.env.ESTIMATE_WEBHOOK_URL;
-  if (!endpoint) {
-    // Development: a stub that succeeds, so the form can be tried end to end.
-    // Production without an endpoint reports "unavailable" (the form then
-    // points to Call / Text) rather than dropping a lead with a fake success.
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[submitEstimate] no ESTIMATE_WEBHOOK_URL set (dev stub)", request);
-      return { ok: true };
-    }
-    return { ok: false, error: "unavailable" };
-  }
-
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(WEB3FORMS_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...request, source: "website", receivedAt: new Date().toISOString() }),
-      cache: "no-store",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New enquiry from ${request.name} (${site.name} website)`,
+        from_name: `${site.name} website`,
+        name: request.name,
+        phone: request.phone,
+        // Web3Forms sets reply-to from "email", so answering the email reaches the customer.
+        ...(request.email ? { email: request.email } : {}),
+        town: request.town || "Not given",
+        services: request.services.length ? request.services.join(", ") : "Not given",
+        message: request.message,
+      }),
     });
-    return response.ok ? { ok: true } : { ok: false, error: "failed" };
+    const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
+    return response.ok && result?.success ? { ok: true } : { ok: false, error: "failed" };
   } catch {
     return { ok: false, error: "failed" };
   }

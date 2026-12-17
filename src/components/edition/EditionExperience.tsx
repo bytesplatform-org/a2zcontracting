@@ -620,6 +620,7 @@ export default function EditionExperience() {
         // the last trade's photo box grows into the full screen as the strip lands
         // after the strip lands, Remodels holds for a beat, then its box opens slowly
         const HOLD = () => window.innerHeight * 0.6;
+        let opened = false;
         const OPEN = () => window.innerHeight * 1.5;
         const openLast = (k: number) => {
           if (!lastBox || !opener) return;
@@ -651,7 +652,7 @@ export default function EditionExperience() {
             onUpdate: (self) => {
               const i = Math.round(self.progress * (chapters.length - 1));
               count.textContent = romans[i];
-              setActive(chapters[i].id);
+              if (!opened) setActive(chapters[i].id);
             },
           },
         });
@@ -659,7 +660,13 @@ export default function EditionExperience() {
         ScrollTrigger.create({
           // absolute scroll positions off the pin: a pinned trigger can't measure itself
           start: () => pinST.start + distance() + HOLD(), end: () => pinST.start + distance() + HOLD() + OPEN(), invalidateOnRefresh: true,
-          onUpdate: (self) => openLast(self.progress), onRefresh: (self) => openLast(self.progress),
+          onUpdate: (self) => {
+            openLast(self.progress);
+            opened = self.progress > 0;
+            // once the last trade's photo starts opening out, no trade is "current" any more
+            setActive(self.progress > 0 ? "" : chapters[chapters.length - 1].id);
+          },
+          onRefresh: (self) => openLast(self.progress),
         });
         // when the reader stops inside the strip, it settles on the nearest trade,
         // so a panel always rests whole and centred, never cut by the edge
@@ -842,7 +849,8 @@ export default function EditionExperience() {
           const node = document.getElementById(id);
           if (node && node.getBoundingClientRect().top <= window.innerHeight * 0.45) current = id;
         }
-        if (current === "top" && tr && tr.bottom <= window.innerHeight * 0.45) current = chapters[chapters.length - 1].id;
+        // past the trades but not yet at the projects: no tab lit
+        if (current === "top" && tr && tr.bottom <= window.innerHeight * 0.45) current = "";
         setActive(current);
       } else if (window.innerWidth < 768 && trades) {
         let current = chapters[0].id;

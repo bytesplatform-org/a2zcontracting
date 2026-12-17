@@ -30,10 +30,9 @@ npm test
   confirmed by the client is marked `TODO(client)` and renders nothing.
 - `src/lib/coverage.ts` fails the build if a service goes missing from the
   estimate form or the FAQ, or if "homes" / "businesses" drop out of the copy.
-- `src/lib/estimate.ts` is the estimate form's server action. Set
-  `ESTIMATE_WEBHOOK_URL` (server-only) to the inbox or CRM endpoint
-  (TODO(client)). Without it, development returns a stub success and
-  production tells visitors to call or text.
+- `src/lib/estimate.ts` sends the contact form to Web3Forms from the browser,
+  which emails it to the inbox the access key belongs to. To change where
+  enquiries land, change that inbox in the Web3Forms dashboard (or the key).
 - `src/app/page.tsx` renders `IntroExperience`, which coordinates the shared
   WebGL canvas and scroll scenes: hero → job reel → services (A/B/C work tabs
   and the 3D service ring) → featured projects → the closing panel
