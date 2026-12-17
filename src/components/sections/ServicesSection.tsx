@@ -339,7 +339,7 @@ export default function ServicesSection() {
         data-services-handoff
         className="services-handoff relative z-[2]"
         style={{ "--handoff-screens": HANDOFF_SCROLL_SCREENS + 1, "--handoff-compact-screens": COMPACT_HANDOFF_SCREENS + 1 } as CSSProperties}
-        aria-label="All nine services"
+        aria-label="All services"
       >
         <div data-services-stage className="services-stage sticky top-0 h-[100svh] overflow-hidden px-[var(--bp-gut)]" style={{ "--ring-k": RING_SPREAD } as CSSProperties}>
           <div className="services-stack relative mx-auto h-full max-w-[1800px]">

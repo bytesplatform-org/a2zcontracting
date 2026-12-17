@@ -163,9 +163,10 @@ export default function HomeLoader() {
         </text>
         <path data-outline fill="none" stroke="var(--color-red)" strokeWidth={1.5} strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
       </svg>
-      {/* the logo, inside the house the outline draws (GABLE: walls 40–78% high) */}
-      <div className="ed-logo-in absolute left-1/2 top-[59%] w-[min(13vw,12rem)] -translate-x-1/2 -translate-y-1/2">
-        <Logo variant="dark" alt="" priority sizes="(min-width:768px) 240px, 30vw" className="h-auto w-full" />
+      {/* the logo, inside the house the outline draws (GABLE: walls 40–78% high);
+          same spot and size as the hero's, so one hands over to the other */}
+      <div className="ed-logo-in absolute left-1/2 top-[59%] w-[min(20vw,19rem)] -translate-x-1/2 -translate-y-1/2">
+        <Logo variant="dark" alt="" priority sizes="(min-width:768px) 304px, 20vw" className="h-auto w-full" />
       </div>
       <span data-counter className="ed-mono absolute bottom-6 left-1/2 -translate-x-1/2 text-bone/70">000%</span>
     </div>

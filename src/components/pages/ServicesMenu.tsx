@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { roman } from "@/data/edition";
-import { serviceHref, services } from "@/data/services";
+import { serviceHref, services, TradeCount } from "@/data/services";
 import { site } from "@/data/site";
 
 /**
- * "Services" in the top bar, with the nine trades in a dropdown under it.
+ * "Services" in the top bar, with every trade in a dropdown under it.
  * Opens on hover and on keyboard focus; Esc or moving away closes it. The
  * link itself still goes to the services overview.
  */
@@ -75,7 +75,7 @@ export default function ServicesMenu({ path, className = "" }: { path?: string; 
             })}
           </ul>
           <div className="mt-1.5 flex items-center justify-between gap-4 border-t border-ink/10 px-4 pb-1.5 pt-3 text-[0.85rem]">
-            <span className="text-ink/55">Nine trades. One call.</span>
+            <span className="text-ink/55">{TradeCount} trades. One call.</span>
             <a href={site.links.services} className="inline-flex items-center gap-1.5 font-medium text-red hover:underline">
               All services
               <span aria-hidden>→</span>

@@ -14,7 +14,7 @@ function fail(message: string): never {
   throw new Error(`coverage: ${message}`);
 }
 
-if (services.length !== 9) fail(`expected 9 services, found ${services.length}`);
+if (services.length !== 12) fail(`expected 12 services, found ${services.length}`);
 
 for (const title of serviceTitles) {
   if (!estimateServiceOptions.includes(title)) fail(`"${title}" is missing from the estimate form options`);

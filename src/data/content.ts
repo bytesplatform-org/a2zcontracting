@@ -2,14 +2,14 @@
  * Section copy for the one-page site. Facts come only from site.ts; anything
  * unconfirmed is TODO(client) and renders nothing.
  */
-import { services } from "./services";
+import { inSentence, services, tradeCount, TradeCount } from "./services";
 import { serviceArea, site } from "./site";
 
 export const hero = {
   lines: ["Built right,", "in-house,", "for your"],
   rotating: ["kitchen", "floors", "deck", "storefront", "gutters", "flip"],
   descriptor:
-    "Family-run contractor for homes and businesses across Nelsonville and Athens County: remodels, flooring, framing, decks, gutters, electrical and plumbing, one crew.",
+    "Family-run contractor for homes and businesses across Nelsonville and Athens County: remodels, flooring, framing, decks, gutters, electrical, plumbing and HVAC, one crew.",
   tagline: ["Bold work.", "Clean finish."],
   ctaEstimate: "Contact us",
   ctaWork: "See the Work",
@@ -47,7 +47,7 @@ export const heroCopy = {
 };
 
 export const stats = [
-  { value: "09", label: "Trades in-house", short: "Trades in-house" },
+  { value: String(services.length).padStart(2, "0"), label: "Trades in-house", short: "Trades in-house" },
   { value: "01", label: "Crew, start to finish", short: "Crew, start to finish" },
   { value: "02", label: "Homes & businesses", short: "Homes & businesses" },
   { value: "00", label: "Subcontractor markup", short: "Sub markup" },
@@ -80,7 +80,7 @@ export const workTabs = {
       letter: "A",
       name: "Inside",
       heading: "Rooms rebuilt from the floor up.",
-      features: ["Remodels: kitchens, baths, basements", "Flooring: LVP, laminate, tile, subfloor", "Electrical & plumbing for the remodel"],
+      features: ["Kitchen and bathroom remodels", "Flooring: LVP, laminate, tile, subfloor", "Electrical & plumbing for the remodel"],
       image: {
         src: "/projects/floor-rebuild/03.webp",
         width: 1800,
@@ -121,7 +121,7 @@ export const workTabs = {
 export const servicesCopy = {
   eyebrow: "02 — Services",
   heading: "we build.",
-  intro: "Nine trades for homes and businesses, one crew. Pick one to see what it covers.",
+  intro: `${TradeCount} trades for homes and businesses, one crew. Pick one to see what it covers.`,
   seeIt: "See it built",
 };
 
@@ -155,7 +155,7 @@ export const audiences = {
   items: [
     { name: "Homeowners", intro: "The whole house, one contractor.", features: ["Remodels", "Floors", "Decks & porches", "Gutters"], bestFor: "One contractor for the whole house" },
     { name: "Businesses", intro: "Build-outs that open on time.", features: ["Build-outs & storefronts", "Framing", "Repairs"], bestFor: "Opening on schedule" },
-    { name: "Investors", intro: "Flips with every trade in-house.", features: ["House flipping", "All-inclusive renovation"], bestFor: "One crew from gut to listing" },
+    { name: "Investors", intro: "Flips with every trade in-house.", features: ["Remodels", "Flips, gut to listing-ready"], bestFor: "One crew from gut to listing" },
     { name: "Landlords & property managers", intro: "Turnovers and repairs without the runaround.", features: ["Repairs", "Turnovers", "Gutters"], bestFor: "One number to call" },
   ],
 };
@@ -215,20 +215,22 @@ export const contact = {
   error: "That didn't send. Please call or text us at " + site.phone + ".",
 };
 
-const serviceList = services.map((service) => service.title.toLowerCase()).join(", ");
+const serviceList = services.map((service) => inSentence(service.title)).join(", ");
 
 export const faq = {
   eyebrow: "11 — FAQ",
   heading: "Questions.",
   items: [
-    { q: "What do you do in-house?", a: `All nine trades: ${serviceList}. One family-run crew does the work, so you're not paying a markup on every trade.` },
+    { q: "What do you do in-house?", a: `All ${tradeCount} trades: ${serviceList}. One family-run crew does the work, so you're not paying a markup on every trade.` },
     { q: "Do you work on homes and businesses?", a: "Both. Remodels, floors, decks and gutters for homeowners; framing, build-outs, storefronts and repairs for businesses; flips for investors." },
     { q: "Which towns do you serve?", a: `${serviceArea.map(({ town }) => town).join(", ")}, and around Athens County. Not sure if you're in range? Call or text.` },
     { q: "How do quotes work?", a: "We walk the job first, then quote it. You get a written quote with the trades involved and a schedule." },
     { q: "How long will my project take?", a: "It depends on scope — you get a schedule with the quote." },
-    { q: "What kind of gutters do you install?", a: "5-inch seamless gutters, formed on site to the length of the run." },
+    { q: "What kind of gutters do you install?", a: "5-inch seamless gutters, formed on site to the length of the run. We also do the downpipes and drainage." },
     // TODO(client): electrical/plumbing licensing wording. Until confirmed, the answer says only what is known.
     { q: "Do you handle electrical and plumbing?", a: "Yes. Wiring, fixtures, panels and repairs, plus supply, drain and fixture work, done in-house as part of the job. Ask us about your project's specifics when we walk it." },
+    // TODO(client): HVAC licensing wording, as above.
+    { q: "Do you do heating and cooling work?", a: "Yes. HVAC is a trade of its own here, including furnace and ductwork installs. Tell us what you have now and what it's doing, and we'll take a look when we walk it." },
     { q: "What should I have ready for the walkthrough?", a: "The address, what you want done, and any photos or measurements you already have. Access to the area we're quoting helps." },
   ],
 };
@@ -254,7 +256,7 @@ export const manifesto = {
 export const intro = {
   before: "A family-run contractor in Nelsonville, doing the whole job ",
   mark: "all in-house",
-  after: ": remodels, floors, framing, decks, gutters, electrical and plumbing, for homes and businesses across Athens County.",
+  after: ": remodels, floors, framing, decks, gutters, electrical, plumbing and HVAC, for homes and businesses across Athens County.",
   ctaPrimary: "Contact us",
   ctaSecondary: "See the work",
   cards: [
@@ -291,6 +293,6 @@ export const closing = {
 export const framing = {
   eyebrow: "Frame to finish",
   heading: "Every trade, inside one frame.",
-  text: "Framing, wiring, plumbing, drywall, floors, decks and gutters. Scroll through the frame: it's all the same crew.",
-  words: ["Frame", "Wire", "Plumb", "Drywall", "Floor", "Deck", "Gutter", "Trim", "Finish", "In-House", "A to Z", "Remodel", "Build-out", "Roof", "Porch"],
+  text: "Framing, wiring, plumbing, HVAC, drywall, floors, decks and gutters. Scroll through the frame: it's all the same crew.",
+  words: ["Frame", "Wire", "Plumb", "Drywall", "Floor", "Deck", "Gutter", "Trim", "Finish", "In-House", "A2Z", "Remodel", "Build-out", "Roof", "Porch"],
 };

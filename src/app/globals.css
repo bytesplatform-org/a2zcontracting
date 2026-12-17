@@ -404,7 +404,7 @@ html[data-site-loading] *::after {
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* ============================================================
-   THE A TO Z EDITION, red & black.
+   THE A2Z EDITION, red & black.
    Shopify Editions' frame (top bar, chapter rail, serif voice),
    ERA's transitions, Foakh's line art, Canal Street's statements,
    the A2Z Mowing & Plowing brand: coal, bone, one red.
@@ -452,10 +452,36 @@ html[data-site-loading] *::after {
   color: var(--color-ink);
   box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.04);
 }
-.ed-rail-link { display: flex; align-items: baseline; gap: 0.4rem; }
-.ed-rail-link .ed-leader { flex: 1; border-bottom: 1.5px dotted currentColor; opacity: 0; transform: translateY(-0.25em); transition: opacity 0.3s ease; }
-.ed-rail-link[data-active="true"] .ed-leader { opacity: 0.6; }
-.ed-rail-link[data-active="true"] .ed-num { color: var(--color-red); opacity: 1; }
+/* the rail's chapters are buttons: a filled row each, the numeral turns into an
+   arrow on hover, and the open chapter is solid red. Rows shrink on short screens. */
+.ed-rail-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: clamp(1.4rem, calc((100svh - 19rem) / 15 - 0.25rem), 2.15rem);
+  padding: 0 0.5rem 0 0.7rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  /* no colour transitions: the colours follow the rail's own fade between dark and light
+     sections, and a second transition on top restarts on every frame of it */
+  transition: transform 0.25s ease;
+}
+.ed-rail-link:hover { background: color-mix(in srgb, currentColor 18%, transparent); border-color: color-mix(in srgb, currentColor 45%, transparent); transform: translateX(4px); }
+.ed-rail-link:active { transform: translateX(4px) scale(0.98); }
+.ed-rail-link:focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; }
+.ed-rail-link[data-active="true"] { background: var(--color-red); border-color: var(--color-red); color: var(--color-bone); }
+.ed-rail-end { display: grid; place-items: center end; }
+.ed-rail-end > * { grid-area: 1 / 1; transition: opacity 0.2s ease, transform 0.25s ease; }
+.ed-rail-end .ed-num { opacity: 0.75; }
+.ed-rail-end svg { width: 0.8rem; height: 0.8rem; opacity: 0; transform: translate(-4px, 4px); }
+.ed-rail-link:is(:hover, :focus-visible) .ed-num { opacity: 0; }
+.ed-rail-link:is(:hover, :focus-visible) .ed-rail-end svg { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ed-rail-link, .ed-rail-end > * { transition: none; } }
 [data-ed-rail], [data-ed-top] { --ed-fg: var(--color-bone); --ed-btn: var(--color-red); --ed-btn-fg: var(--color-bone); transition: color 0.3s ease; }
 [data-ed-rail][data-tone="light"], [data-ed-top][data-tone="light"], [data-probe][data-tone="light"] { --ed-fg: var(--color-ink); }
 [data-probe][data-tone="dark"] { --ed-fg: var(--color-bone); }

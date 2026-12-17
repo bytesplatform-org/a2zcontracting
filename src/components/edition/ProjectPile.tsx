@@ -13,7 +13,7 @@ import { prefersReducedMotion } from "@/lib/animation/prefs";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * The projects as Shopify Editions' fanned card pile: six bone cards dealt
+ * The projects as Shopify Editions' fanned card pile: seven bone cards dealt
  * across the stage on scroll, each turned a little. Hover lifts a card out
  * of the pile and nudges its neighbours aside; a click (or a tap) brings it
  * forward: the card flies from where it lay to the centre and opens into the
@@ -22,11 +22,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 // where each card lands: centre x (% of the stage), y nudge (px), turn (deg), stacking
 const FAN = [
-  { x: 12, y: 18, r: -7, z: 2 },
-  { x: 28, y: 34, r: 9, z: 4 },
-  { x: 46, y: -6, r: -3, z: 6 },
-  { x: 62, y: 20, r: 4, z: 5 },
-  { x: 77, y: 8, r: -5, z: 3 },
+  { x: 11, y: 18, r: -7, z: 2 },
+  { x: 24, y: 34, r: 9, z: 4 },
+  { x: 38, y: -6, r: -3, z: 6 },
+  { x: 51, y: 26, r: 4, z: 7 },
+  { x: 64, y: -2, r: -5, z: 5 },
+  { x: 77, y: 22, r: 6, z: 3 },
   { x: 90, y: -10, r: 7, z: 1 },
 ];
 const FAN_COMPACT = [
@@ -36,6 +37,7 @@ const FAN_COMPACT = [
   { x: 66, y: 22, r: 5, z: 5 },
   { x: 36, y: -30, r: 10, z: 3 },
   { x: 72, y: -26, r: -6, z: 1 },
+  { x: 26, y: 44, r: -5, z: 0 },
 ];
 
 const no = (i: number) => String(i + 1).padStart(2, "0");
@@ -171,7 +173,7 @@ export default function ProjectPile() {
   return (
     <>
       <div ref={stage} className="relative mx-auto h-[clamp(30rem,74vh,44rem)] w-full" onMouseLeave={() => lift(null)}>
-        {projects.slice(0, 6).map((p, i) => (
+        {projects.slice(0, FAN.length).map((p, i) => (
           <button
             key={p.slug}
             ref={(node) => { cards.current[i] = node; }}

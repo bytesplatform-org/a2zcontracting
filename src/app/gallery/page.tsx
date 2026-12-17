@@ -4,7 +4,7 @@ import { CtaBand, PageHero, PageShell, gutter } from "@/components/pages/PagePar
 import { gallery } from "@/data/projects";
 import { site } from "@/data/site";
 
-const description = `Photos from ${site.name}'s own job sites around ${site.address.city} and Athens County: floors, build-outs, porches, roofs, remodels, gutters, electrical and repairs.`;
+const description = `Photos from ${site.name}'s own job sites around ${site.address.city} and Athens County: floors, build-outs, porches, roofs, kitchens, bathrooms, gutters, electrical, plumbing, HVAC and repairs.`;
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -19,7 +19,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Gallery · Our own job sites"
         title={<>Work we can <span className="ed-serif italic text-red">show</span> you.</>}
-        lede="Every photo here is A2Z's own work around Athens County. Filter by trade, or tap any photo for a closer look."
+        lede="Every photo here is A2Z's own work around Southeast Ohio. Filter by trade, or tap any photo for a closer look."
       />
       <section aria-label="Photos" className={gutter}>
         <GalleryGrid items={gallery} />

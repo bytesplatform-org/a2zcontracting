@@ -1,66 +1,78 @@
 {
   "/": {
-    "lastmod": "2026-12-15",
-    "hash": "f367224d6c98497e"
+    "lastmod": "2026-12-18",
+    "hash": "a06643241bd429e0"
   },
   "/about": {
-    "lastmod": "2026-12-15",
-    "hash": "7b35cb938c66cc3c"
+    "lastmod": "2026-12-18",
+    "hash": "0e90b9df89ec8009"
   },
   "/services": {
-    "lastmod": "2026-12-15",
-    "hash": "388281603bccfac2"
+    "lastmod": "2026-12-18",
+    "hash": "63ec7ece60af99e3"
   },
   "/gallery": {
-    "lastmod": "2026-12-15",
-    "hash": "6989437bb8795111"
+    "lastmod": "2026-12-18",
+    "hash": "f2e4a4fd103640ba"
   },
   "/contact": {
-    "lastmod": "2026-12-15",
-    "hash": "d4b23cc6fe62b284"
+    "lastmod": "2026-12-18",
+    "hash": "5a5e0115b4432f3c"
   },
   "/privacy-policy": {
-    "lastmod": "2026-12-15",
-    "hash": "b5b18f4458eee964"
+    "lastmod": "2026-12-18",
+    "hash": "8b64fed1b1f0d350"
   },
   "/terms-conditions": {
     "lastmod": "2026-12-15",
     "hash": "7fe1136cea6d6b10"
   },
-  "/services/remodels": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+  "/services/kitchen-remodels": {
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
+  },
+  "/services/bathroom-remodels": {
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
   "/services/flooring": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
   "/services/framing": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
   "/services/decks-porches": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
   "/services/gutters": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
   "/services/electrical": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
   "/services/plumbing": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
+  },
+  "/services/hvac": {
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
   "/services/repairs": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   },
-  "/services/flips": {
-    "lastmod": "2026-12-15",
-    "hash": "82f540379e13bcd1"
+  "/services/junk-removal": {
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
+  },
+  "/services/remodels": {
+    "lastmod": "2026-12-18",
+    "hash": "8dd5e31cafa40ed5"
   }
 }

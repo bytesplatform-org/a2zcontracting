@@ -4,7 +4,7 @@ import { CtaBand, PageHero, PageShell, SectionHead, gutter } from "@/components/
 import { services } from "@/data/services";
 import { serviceArea, site } from "@/data/site";
 
-const description = `${site.legalName} is a family-run contractor in ${site.address.city}, Ohio, established in ${site.established}. Remodels, flooring, framing, decks, gutters, electrical, plumbing, repairs and flips for homes and businesses across Athens County.`;
+const description = `${site.legalName} is a family-run contractor in ${site.address.city}, Ohio, established in ${site.established}. Kitchen and bathroom remodels, flooring, framing, decks, gutters, electrical, plumbing, HVAC, repairs, junk removal and whole-house remodels for homes and businesses across Athens County.`;
 
 export const metadata: Metadata = {
   title: "About",

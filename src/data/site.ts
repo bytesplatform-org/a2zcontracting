@@ -45,15 +45,15 @@ export const pageLinks = [
   { href: site.links.contact, label: "Contact" },
 ] as const;
 
+/** The towns we work in. Coordinates place the pins on the home page's map. */
 export const serviceArea = [
-  { town: "Nelsonville", line: "Home base. Remodels, floors, decks and repairs around town." },
-  { town: "Athens", line: "Remodels, gutters and build-outs across the county seat." },
-  { town: "The Plains", line: "Flooring, porches and whole-house remodels." },
-  { town: "Chauncey", line: "Repairs, gutters and remodels close to home." },
-  { town: "Glouster", line: "Decks, porches, gutters and repairs." },
-  { town: "Buchtel", line: "Flooring, repairs and remodels a few minutes up the road." },
-  { town: "Hemlock", line: "Porches, decks and general repairs." },
-  { town: "Logan", line: "Commercial build-outs, framing and remodels." },
+  { town: "Nelsonville", lat: 39.4587, lng: -82.2318, line: "Home base. Remodels, floors, decks and repairs around town." },
+  { town: "Athens", lat: 39.3292, lng: -82.1013, line: "Remodels, gutters and build-outs across the county seat." },
+  { town: "The Plains", lat: 39.3687, lng: -82.1332, line: "Flooring, porches and whole-house remodels." },
+  { town: "Chauncey", lat: 39.3978, lng: -82.1293, line: "Repairs, gutters and remodels close to home." },
+  { town: "Glouster", lat: 39.5031, lng: -82.0846, line: "Decks, porches, gutters and repairs." },
+  { town: "Buchtel", lat: 39.4637, lng: -82.1832, line: "Flooring, repairs and remodels a few minutes up the road." },
+  { town: "Logan", lat: 39.5401, lng: -82.4071, line: "Commercial build-outs, framing and remodels." },
 ] as const;
 
 /** Numbered section index, shared by the nav, the menu and the footer. */

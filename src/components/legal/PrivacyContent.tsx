@@ -59,7 +59,7 @@ export default function PrivacyContent() {
 
       <h2>Maps and other sites</h2>
       <p>
-        Our contact page shows a Google Maps map, and the site links to Google Maps, Facebook and our sister company,{" "}
+        Our home and contact pages show a map from Google Maps, and the site links to Google Maps, Facebook and our sister company,{" "}
         {site.sister.name}. Those sites have their own privacy policies, which apply when you use them.
       </p>
 

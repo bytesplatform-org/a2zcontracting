@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import EtchCanvas from "./EtchCanvas";
 import ProjectPile from "./ProjectPile";
+import ServiceMap from "./ServiceMap";
 import Logo from "@/components/ui/Logo";
 import EstimateSheet from "./EstimateSheet";
 import ServicesMenu from "@/components/pages/ServicesMenu";
@@ -17,8 +18,8 @@ import FramingGrid from "@/components/sections/panel/FramingGrid";
 import Contact from "@/components/sections/panel/Contact";
 import Faq from "@/components/sections/panel/Faq";
 import { Closing, Comparison, Ticker } from "@/components/sections/panel/Statements";
-import { chapters, edition, railItems } from "@/data/edition";
-import { serviceHref } from "@/data/services";
+import { chapters, closingNumerals, edition, railItems } from "@/data/edition";
+import { inSentence, serviceHref, TradeCount } from "@/data/services";
 import { manifesto, stats } from "@/data/content";
 import { estimateAnchor, pageLinks, serviceArea, site } from "@/data/site";
 import { glideTo, isProgrammaticScroll, mountScroll } from "@/lib/animation/scroll";
@@ -61,18 +62,21 @@ function Rail({ active, onTrade }: { active: string; onTrade: (index: number) =>
       <a href="#top" data-probe className="ed-title text-[1.85rem] text-[var(--ed-fg)]">
         {edition.titleTop}<br />{edition.titleMid[0]}<span className="ed-serif italic text-red">{edition.titleMid[1]}</span>{edition.titleMid[2]}<br />{edition.titleBottom}
       </a>
-      <ol data-probe className="flex flex-col text-[var(--ed-fg)]">
+      <ol data-probe className="flex flex-col gap-1 text-[var(--ed-fg)]">
         {railItems.map((item, i) => (
           <li key={item.id}>
             <a
               href={i < chapters.length ? "#trades" : `#${item.id}`}
               onClick={i < chapters.length ? (e) => { e.preventDefault(); onTrade(i); } : undefined}
               data-active={active === item.id}
-              className="ed-rail-link ed-title text-[1.4rem] leading-[1.12] transition-opacity duration-300 data-[active=false]:opacity-40 hover:!opacity-100"
+              aria-current={active === item.id ? "true" : undefined}
+              className="ed-rail-link ed-title"
             >
               <span>{item.label}</span>
-              <span className="ed-leader" />
-              <span className="ed-num ed-serif text-[0.95rem] tracking-normal opacity-70">{item.numeral}</span>
+              <span className="ed-rail-end">
+                <span className="ed-num ed-serif text-[0.9rem] tracking-normal">{item.numeral}</span>
+                <Arrow />
+              </span>
             </a>
           </li>
         ))}
@@ -107,6 +111,13 @@ function Hero({ progress }: { progress: { current: number } }) {
             <EtchCanvas src={edition.heroPhoto.src} progress={progress} />
           </div>
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(20_16_17/0.55),rgb(20_16_17/0.05)_40%,rgb(20_16_17/0.7))]" />
+          {/* the logo on the closed gable, over a shade that keeps it readable; both clear as it opens */}
+          <div data-gable-logo className="absolute inset-0">
+            <div aria-hidden className="absolute inset-0 bg-coal/70" />
+            <div className="absolute left-1/2 top-[59%] w-[min(20vw,19rem)] -translate-x-1/2 -translate-y-1/2">
+              <Logo variant="dark" priority sizes="(min-width:768px) 304px, 20vw" className="h-auto w-full" />
+            </div>
+          </div>
         </div>
 
         {/* the gable's outline, drawn in red over the mask edge at the start */}
@@ -117,7 +128,7 @@ function Hero({ progress }: { progress: { current: number } }) {
         {/* layer 2 · the site spark at the peak, Shopify's light between hands */}
         <div data-spark aria-hidden className="pointer-events-none absolute left-1/2 top-[24%] size-[34vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 mix-blend-screen [background:radial-gradient(circle,rgb(255_244_230/0.95)_0%,rgb(255_90_95/0.55)_18%,rgb(194_9_19/0.18)_42%,transparent_68%)]" />
 
-        {/* layer 3 · tools of the nine trades and job cards, each on its own depth */}
+        {/* layer 3 · tools of the trades and job cards, each on its own depth */}
         <div data-props className="absolute inset-0"><PropLayer /></div>
 
         {/* ERA's side words */}
@@ -141,7 +152,7 @@ function Hero({ progress }: { progress: { current: number } }) {
           <div data-title-split className="mt-6 flex w-full max-w-[64rem] items-center justify-between px-6 text-bone">
             <span className="ed-title text-[clamp(1.1rem,2.2vw,2rem)] uppercase">Built right</span>
             <span className="ed-mono hidden text-bone/70 sm:block">Est. {site.established} · Homes · Businesses</span>
-            <span className="ed-title text-[clamp(1.1rem,2.2vw,2rem)] uppercase">From A to Z</span>
+            <span className="ed-title text-[clamp(1.1rem,2.2vw,2rem)] uppercase">From A2Z</span>
           </div>
         </div>
 
@@ -210,7 +221,7 @@ function Dome() {
             <path id="dome-arc" d="M300,300 m-230,0 a230,230 0 1,1 460,0 a230,230 0 1,1 -460,0" />
           </defs>
           <text className="fill-ink" style={{ fontFamily: "var(--font-display)", fontSize: 27, letterSpacing: "0.32em", textTransform: "uppercase" }}>
-            <textPath href="#dome-arc">Nine trades · One crew · All in-house · Homes & businesses · </textPath>
+            <textPath href="#dome-arc">{TradeCount} trades · One crew · All in-house · Homes & businesses · </textPath>
           </text>
         </svg>
         </div>
@@ -237,8 +248,8 @@ function Trades() {
     <section id="trades" data-trades data-tone="light" aria-label="Trades" className="relative bg-bone text-ink">
       <div data-trades-pin className="relative h-[100svh] overflow-hidden">
         <div className="pointer-events-none absolute left-0 right-0 top-[4.5rem] z-10 flex items-center justify-between px-[clamp(1.25rem,3vw,2.5rem)] lg:pl-[calc(var(--ed-rail)+2rem)]">
-          <p className="ed-mono text-ink/55">Nine trades, in-house</p>
-          <p className="ed-mono text-ink/55"><span data-trades-count>I</span> / IX</p>
+          <p className="ed-mono text-ink/55">{TradeCount} trades, in-house</p>
+          <p className="ed-mono text-ink/55"><span data-trades-count>I</span> / {chapters[chapters.length - 1].numeral}</p>
         </div>
         {/* md+: as the last trade lands, its photo box opens to the whole screen onto
             the photo the next section splits (handed over on the same frame) */}
@@ -304,7 +315,7 @@ function Trades() {
                   <p className="ed-serif ed-dropcap mt-6 max-w-[22ch] text-[clamp(1.6rem,2.5vw,2.5rem)]">{chapter.statement}</p>
                   <div className="mt-7 flex flex-wrap gap-2">
                     <a href={estimateAnchor} data-estimate-open className="btn-primary">Contact us<Arrow /></a>
-                    <a href={serviceHref(s.slug)} className="btn-ghost">More on {s.label.toLowerCase()}</a>
+                    <a href={serviceHref(s.slug)} className="btn-ghost">More on {inSentence(s.label)}</a>
                     {s.project && <a href="#projects" className="btn-ghost">See it built</a>}
                   </div>
                 </div>
@@ -332,7 +343,7 @@ function BuiltHere() {
           <h2 id="built-title" className="ed-title mt-6 text-[clamp(3rem,6.4vw,6.5rem)]">
             Every trade,<br /><span className="ed-serif italic text-red">one</span> crew.
           </h2>
-          <p className="ed-serif mt-6 max-w-[28ch] text-[clamp(1.4rem,2vw,1.9rem)] text-bone/75">Framing, wiring, plumbing, drywall, floors, decks and gutters, drawn up and built by the same family.</p>
+          <p className="ed-serif mt-6 max-w-[28ch] text-[clamp(1.4rem,2vw,1.9rem)] text-bone/75">Framing, wiring, plumbing, HVAC, drywall, floors, decks and gutters, drawn up and built by the same family.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href={estimateAnchor} data-estimate-open className="btn-primary">Contact us<Arrow /></a>
             <a href={site.phoneHref} className="btn-ghost">Call {site.phone}</a>
@@ -363,7 +374,7 @@ function Projects() {
     <section id="projects" data-tone="dark" aria-labelledby="projects-title" className="relative bg-coal px-[clamp(1rem,2.4vw,2rem)] pb-[12vh] pt-[clamp(6rem,14vh,9rem)] lg:pl-[calc(var(--ed-rail)+1.5rem)]">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="ed-mono text-bone/55">Chapter X · Projects</p>
+          <p className="ed-mono text-bone/55">Chapter {closingNumerals.projects} · Projects</p>
           <h2 id="projects-title" className="ed-title mt-5 text-[clamp(3.4rem,8vw,8.5rem)]">Work we can <span className="ed-serif italic text-red">show</span> you.</h2>
         </div>
         <div className="max-w-[26ch]">
@@ -377,30 +388,31 @@ function Projects() {
   );
 }
 
-/* ============================================== 9 · service area route */
-/** ERA's coastline: one wavy road drawn on scroll, the towns pop along it. */
-const ROUTE = "M20,150 C120,60 180,210 280,140 S430,40 520,120 S690,220 790,130 S960,40 1060,140 S1220,230 1280,120";
-function Route() {
+/* ================================================ 9 · service area map */
+/** The towns on a real map (after the A2Z Mowing site): copy on one side, the map on the other. */
+function ServiceArea() {
   return (
     <section id="area" data-tone="light" aria-labelledby="area-title" className="relative z-10 -mt-[2.5rem] rounded-t-[2.5rem] bg-bone px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(6rem,16vh,10rem)] text-ink lg:pl-[calc(var(--ed-rail)+2rem)]">
-      <p className="ed-mono text-ink/55">Chapter XI · Service area</p>
-      <h2 id="area-title" className="ed-title mt-6 max-w-[16ch] text-[clamp(3rem,6.6vw,7rem)]">
-        Based in Nelsonville. <span className="ed-serif italic text-red">Building</span> across Athens County.
-      </h2>
-      <div data-route className="relative mt-16">
-        <svg viewBox="0 0 1300 260" className="h-auto w-full overflow-visible" role="img" aria-label={`Service area: ${serviceArea.map((t) => t.town).join(", ")}`}>
-          <path d={ROUTE} fill="none" stroke="var(--color-ink)" strokeOpacity="0.12" strokeWidth="2" />
-          <path data-route-line d={ROUTE} fill="none" stroke="var(--color-red)" strokeWidth="2.5" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
-          <g data-route-towns />
-        </svg>
-      </div>
-      <div className="mt-12 flex flex-wrap items-center gap-3">
-        <a href={site.address.map} target="_blank" rel="noopener" className="btn-primary">Get directions<Arrow /></a>
-        <p className="text-[0.95rem] text-ink/60">Not sure if you&apos;re in range? Call or text {site.phone}.</p>
+      <div className="grid items-center gap-12 min-[1400px]:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] min-[1400px]:gap-14">
+        <div>
+          <p className="ed-mono text-ink/55">Chapter {closingNumerals.area} · Service area</p>
+          <h2 id="area-title" className="ed-title mt-6 max-w-[16ch] text-[clamp(3rem,6.6vw,6rem)] min-[1400px]:text-[clamp(4rem,4.7vw,6rem)]">
+            Based in Nelsonville. <span className="ed-serif italic text-red">Building</span> across Southeast Ohio.
+          </h2>
+          <p className="ed-serif mt-8 max-w-[32ch] text-[clamp(1.4rem,2vw,1.8rem)] text-ink/75">
+            We work out of {site.address.city} and cover {otherTowns.slice(0, -1).join(", ")} and {otherTowns[otherTowns.length - 1]}. Not sure if you&apos;re in range? Call or text.
+          </p>
+          <div className="on-bone mt-8 flex flex-wrap items-center gap-2">
+            <a href={site.phoneHref} className="btn-primary">Call {site.phone}<Arrow /></a>
+            <a href={site.smsHref} className="btn-ghost">Text us</a>
+          </div>
+        </div>
+        <ServiceMap className="h-[26rem] md:h-[38rem] min-[1400px]:h-[clamp(36rem,80svh,48rem)]" />
       </div>
     </section>
   );
 }
+const otherTowns = serviceArea.map((t) => t.town).filter((town) => town !== site.address.city);
 
 function Footer() {
   return (
@@ -467,6 +479,7 @@ export default function EditionExperience() {
       /* 1 · gable hero ---------------------------------------------------- */
       const gable = el.querySelector<HTMLElement>("[data-gable]")!;
       const gablePhoto = el.querySelector<HTMLElement>("[data-gable-photo]")!;
+      const gableLogo = el.querySelector<HTMLElement>("[data-gable-logo]")!;
       const gableLine = el.querySelector<SVGElement>("[data-gable-line]")!;
       const sides = el.querySelectorAll<HTMLElement>("[data-side]");
       const cue = el.querySelector<HTMLElement>("[data-intro-cue]")!;
@@ -491,6 +504,7 @@ export default function EditionExperience() {
         gable.style.clipPath = `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(",")})`;
         gablePhoto.style.transform = `scale(${lerp(1.18, 1, g)})`;
         gableLine.style.opacity = String(1 - g * 1.6);
+        gableLogo.style.opacity = String(clamp(1 - g * 1.8));
         // the classes centre them (translate); the scrub adds its own transform
         sides[0].style.transform = `translateX(${-g * 30}vw)`;
         sides[1].style.transform = `translateX(${g * 30}vw)`;
@@ -604,7 +618,7 @@ export default function EditionExperience() {
         const opener = el.querySelector<HTMLElement>("[data-trades-open]");
         const lastBox = el.querySelector<HTMLElement>("[data-trade]:last-child [data-trade-photo]");
         // the last trade's photo box grows into the full screen as the strip lands
-        // after the strip lands, Flips holds for a beat, then its box opens slowly
+        // after the strip lands, Remodels holds for a beat, then its box opens slowly
         const HOLD = () => window.innerHeight * 0.6;
         const OPEN = () => window.innerHeight * 1.5;
         const openLast = (k: number) => {
@@ -804,33 +818,13 @@ export default function EditionExperience() {
         gsap.to(card.querySelector("[data-stack-inner]"), { scale: 0.92, filter: "brightness(0.55)", ease: "none", scrollTrigger: { trigger: next, start: "top 70%", end: "top 12%", scrub: true } });
       });
 
-      /* 9 · the route draws, the towns pop ------------------------------- */
-      const route = el.querySelector<SVGPathElement>("[data-route-line]");
-      const townsLayer = el.querySelector<SVGGElement>("[data-route-towns]");
-      if (route && townsLayer) {
-        const total = route.getTotalLength();
-        const ns = "http://www.w3.org/2000/svg";
-        serviceArea.forEach((t, i) => {
-          const at = route.getPointAtLength(total * ((i + 0.5) / serviceArea.length));
-          const g = document.createElementNS(ns, "g");
-          g.setAttribute("data-town", "");
-          g.setAttribute("transform", `translate(${at.x},${at.y})`);
-          const dot = document.createElementNS(ns, "circle");
-          dot.setAttribute("r", i === 0 ? "9" : "6");
-          dot.setAttribute("fill", i === 0 ? "var(--color-red)" : "var(--color-ink)");
-          const label = document.createElementNS(ns, "text");
-          label.setAttribute("y", i % 2 ? "38" : "-22");
-          label.setAttribute("text-anchor", "middle");
-          label.setAttribute("style", "font: 600 17px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--color-ink)");
-          label.textContent = t.town;
-          g.append(dot, label);
-          townsLayer.append(g);
-        });
-        const towns = townsLayer.querySelectorAll("[data-town]");
-        gsap.set(towns, { opacity: 0, scale: 0.4, transformOrigin: "center" });
-        gsap.timeline({ scrollTrigger: { trigger: "[data-route]", start: "top 80%", end: "bottom 50%", scrub: 0.6 } })
-          .to(route, { strokeDashoffset: 0, ease: "none", duration: 1 }, 0)
-          .to(towns, { opacity: 1, scale: 1, stagger: 1 / serviceArea.length, duration: 0.1, ease: "back.out(2)" }, 0);
+      /* 9 · the map opens out, the towns pop ------------------------------ */
+      const map = el.querySelector<HTMLElement>("[data-map]");
+      if (map) {
+        // one slide-and-fade, not scrubbed: a clip-path or scale tied to the scroll makes the
+        // browser redraw the filtered Google map on every frame, which stutters on busy machines
+        gsap.fromTo(map, { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: "power3.out", force3D: true, clearProps: "transform,willChange", scrollTrigger: { trigger: map, start: "top 92%", once: true } });
+        gsap.from(map.querySelectorAll("[data-spot]"), { scale: 0, autoAlpha: 0, stagger: 0.07, duration: 0.9, ease: "back.out(2.4)", scrollTrigger: { trigger: map, start: "center 75%" } });
       }
     }, el);
 
@@ -910,7 +904,7 @@ export default function EditionExperience() {
         <Ticker />
         <Comparison />
       </div>
-      <Route />
+      <ServiceArea />
       {/* "LET'S BUILD" is cut out of a coal sheet with the job-site film playing
           behind it; the camera pushes through the letters and the estimate
           section opens on that film */}

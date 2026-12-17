@@ -3,10 +3,10 @@ import Image from "next/image";
 import { Arrow, CtaBand, PageHero, PageShell, StepsBand, gutter } from "@/components/pages/PageParts";
 import { chapters } from "@/data/edition";
 import { categorySlug, gallery } from "@/data/projects";
-import { serviceGallery, serviceHref, services } from "@/data/services";
+import { inSentence, serviceGallery, serviceHref, services, TradeCount } from "@/data/services";
 import { site } from "@/data/site";
 
-const description = `Remodels, flooring, framing and build-outs, decks and porches, seamless gutters, electrical, plumbing, repairs and flips. ${site.legalName}, ${site.address.city}, Ohio.`;
+const description = `Kitchen and bathroom remodels, flooring, framing and build-outs, decks and porches, seamless gutters, electrical, plumbing, HVAC, repairs, junk removal and whole-house remodels. ${site.legalName}, ${site.address.city}, Ohio.`;
 
 export const metadata: Metadata = {
   title: "Services",
@@ -20,7 +20,7 @@ export default function ServicesPage() {
     <PageShell>
       <PageHero
         eyebrow={`Services · ${site.address.city}, Ohio`}
-        title={<>Nine trades.<br /><span className="ed-serif italic text-red">One</span> call.</>}
+        title={<>{TradeCount} trades.<br /><span className="ed-serif italic text-red">One</span> call.</>}
         lede="From the frame to the finish, for homes, businesses and investors across Athens County."
       >
         {/* the index: one chip per trade, each jumps to its section */}
@@ -82,7 +82,7 @@ export default function ServicesPage() {
                   </div>
                 </dl>
                 <div className="mt-8 flex flex-wrap gap-2">
-                  <a href={serviceHref(service.slug)} className="btn-primary">More on {service.label.toLowerCase()}<Arrow /></a>
+                  <a href={serviceHref(service.slug)} className="btn-primary">More on {inSentence(service.label)}<Arrow /></a>
                   <a href={site.links.contact} className="btn-ghost">Contact us</a>
                   {hasPhotos && <a href={`${site.links.gallery}#${categorySlug(filter)}`} className="btn-ghost">See the photos</a>}
                 </div>

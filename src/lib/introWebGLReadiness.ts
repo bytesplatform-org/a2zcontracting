@@ -36,7 +36,7 @@ export function isIntroWebGLReady() { return status === "ready"; }
 export function shouldWaitForIntro(pathname: string, reduced: boolean) {
   // app/page.tsx exclusively owns IntroExperience; don't rely on streamed DOM
   // having arrived when the root-layout loader hydrates.
-  // The A to Z Edition home page has no engine intro to wait for: the loader
+  // The A2Z Edition home page has no engine intro to wait for: the loader
   // waits on fonts and the window only.
   void pathname;
   void reduced;

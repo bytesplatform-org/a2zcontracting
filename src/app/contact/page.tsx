@@ -77,7 +77,7 @@ export default function ContactPage() {
 
       {/* service area */}
       <section aria-labelledby="area-title" className={`on-bone bg-bone ${gutter} py-[clamp(4rem,10vh,7rem)] text-ink`}>
-        <SectionHead tone="light" id="area-title" eyebrow="Service area" title={<>Based in {site.address.city}. Working across <span className="ed-serif italic text-red">Athens County</span>.</>} />
+        <SectionHead tone="light" id="area-title" eyebrow="Service area" title={<>Based in {site.address.city}. Working across <span className="ed-serif italic text-red">Southeast Ohio</span>.</>} />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-[1.25rem] bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
           {serviceArea.map((t) => (
             <li key={t.town} className="bg-bone p-6">
@@ -85,8 +85,8 @@ export default function ContactPage() {
               <p className="mt-2 text-[0.95rem] leading-[1.5] text-ink/65">{t.line}</p>
             </li>
           ))}
+          <li className="bg-bone p-6 text-[0.95rem] text-ink/60">Not sure you&rsquo;re in range? Call or text <a href={site.phoneHref} className="underline decoration-red underline-offset-4">{site.phone}</a>.</li>
         </ul>
-        <p className="mt-8 text-[0.95rem] text-ink/70">Not sure you&rsquo;re in range? Call or text <a href={site.phoneHref} className="underline decoration-red underline-offset-4">{site.phone}</a>.</p>
       </section>
     </PageShell>
   );

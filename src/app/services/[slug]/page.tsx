@@ -5,12 +5,12 @@ import { Arrow, CtaBand, PageHero, PageShell, SectionHead, StepsBand, gutter } f
 import { faq } from "@/data/content";
 import { chapters, roman } from "@/data/edition";
 import { categorySlug, gallery, projects } from "@/data/projects";
-import { serviceGallery, serviceHref, services } from "@/data/services";
+import { inSentence, inWords, serviceGallery, serviceHref, services } from "@/data/services";
 import { serviceArea, site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Only the nine trades exist; any other slug is a 404. */
+/** Only the trades in services.ts exist; any other slug is a 404. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -44,6 +44,7 @@ const tradeQuestions: Record<string, string[]> = {
   gutters: ["What kind of gutters do you install?"],
   electrical: ["Do you handle electrical and plumbing?"],
   plumbing: ["Do you handle electrical and plumbing?"],
+  hvac: ["Do you do heating and cooling work?"],
 };
 
 const list = (text: string) => text.split(/,\s*/).filter(Boolean);
@@ -219,18 +220,18 @@ export default async function ServicePage({ params }: Props) {
 
       <StepsBand />
 
-      {/* The other eight trades. */}
+      {/* The other trades. */}
       <section aria-labelledby="more-title" className={`${gutter} py-[clamp(4rem,10vh,7rem)]`}>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead id="more-title" eyebrow="More from A2Z" title={<>The other <span className="ed-serif italic text-red">eight</span>.</>} />
+          <SectionHead id="more-title" eyebrow="More from A2Z" title={<>The other <span className="ed-serif italic text-red">{inWords(others.length)}</span>.</>} />
           <a href={serviceHref(next.slug)} className="btn-ghost">Next: {next.title}<Arrow /></a>
         </div>
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
           {others.map(({ s, i }) => (
             <li key={s.slug}>
               <a href={serviceHref(s.slug)} className="group block overflow-hidden rounded-[1.25rem] border border-bone/12 transition-colors hover:border-red">
                 <div className="relative aspect-[16/11] overflow-hidden bg-soot">
-                  {s.image && <Image src={s.image.card} alt="" fill sizes="(min-width:1024px) 23vw, (min-width:640px) 46vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
+                  {s.image && <Image src={s.image.card} alt="" fill sizes="(min-width:1024px) 19vw, (min-width:640px) 46vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
                 </div>
                 <div className="p-5">
                   <p className="flex items-baseline justify-between gap-3">
@@ -246,7 +247,7 @@ export default async function ServicePage({ params }: Props) {
         </ul>
       </section>
 
-      <CtaBand title={`Talk to us about ${service.label.toLowerCase()}.`} text="Tell us where the job is and what you need. We'll walk it, then quote it." />
+      <CtaBand title={`Talk to us about ${inSentence(service.label)}.`} text="Tell us where the job is and what you need. We'll walk it, then quote it." />
     </PageShell>
   );
 }
